@@ -1,0 +1,218 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import {
+  Sparkles,
+  Lock,
+  BookOpen,
+  Code2,
+  Languages,
+  FileText,
+  Lightbulb,
+  BarChart3,
+  Globe,
+  Mail,
+  Linkedin,
+  Github,
+  ArrowRight,
+} from 'lucide-react';
+import { NeuralNetwork3D } from '../components/architecture/NeuralNetwork3D';
+import { useAuth } from '../context/AuthContext';
+
+const basicUses = [
+  {
+    icon: BookOpen,
+    title: 'Learning & Education',
+    desc: 'Explain complex subjects, prepare study notes, and practice concepts.',
+  },
+  {
+    icon: FileText,
+    title: 'Writing & Summarising',
+    desc: 'Draft essays, emails, reports, and summarise long articles.',
+  },
+  {
+    icon: Code2,
+    title: 'Coding & Debugging',
+    desc: 'Write, explain, and debug Java, Python, JavaScript, SQL, and more.',
+  },
+  {
+    icon: Languages,
+    title: 'Translation',
+    desc: 'Translate between languages and explain subtle meanings.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Data & Math Analysis',
+    desc: 'Solve mathematical problems and interpret datasets.',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Brainstorming & Planning',
+    desc: 'Generate ideas, plan projects, and complete multi-step tasks.',
+  },
+];
+
+export const Home: React.FC = () => {
+  const { user } = useAuth();
+
+  return (
+    <div className="relative overflow-hidden">
+      {/* Hero Section */}
+      <section className="relative pt-12 pb-14 lg:pt-20 lg:pb-20">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-900/30 via-cosmos-950 to-cosmos-950 -z-10" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl glass-panel mb-6">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-purple-500 to-emerald-400 p-[2px]">
+                <div className="w-full h-full bg-cosmos-950 rounded-[10px] flex items-center justify-center">
+                  <Sparkles className="w-5 h-5 text-cyan-400" />
+                </div>
+              </div>
+              <div>
+                <div className="text-sm font-black tracking-wide gradient-text">GPT-UNIVERSE</div>
+                <div className="text-[11px] text-slate-400">AI &amp; ChatGPT Evolution Platform</div>
+              </div>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] mb-5">
+              The Complete{' '}
+              <span className="gradient-text">Evolution of ChatGPT</span>
+            </h1>
+
+            <p className="text-cyan-300/90 font-semibold text-base sm:text-lg mb-4">
+              &ldquo;Explore GPT UNIVERSE &ndash; Discover the technology, understand the models, and follow the evolution of Artificial Intelligence.&rdquo;
+            </p>
+
+            <p className="text-slate-300 text-base leading-relaxed mb-8 max-w-xl">
+              An interactive learning experience covering Artificial Intelligence, Transformer architecture,
+              RLHF training, and the complete GPT evolution from GPT-1 to GPT-5. Sign in to unlock the
+              complete 18-chapter AI Guide.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+              {user ? (
+                <Link
+                  to="/guide"
+                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:scale-[1.02] transition"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  Open Complete AI Guide
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : (
+                <Link
+                  to="/login"
+                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:scale-[1.02] transition"
+                >
+                  <Lock className="w-4 h-4" />
+                  Sign In to Unlock Full Guide
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
+
+              <Link
+                to="/timeline"
+                className="px-6 py-3.5 rounded-xl glass-panel text-slate-200 font-semibold hover:border-cyan-400/40 transition"
+              >
+                View Timeline
+              </Link>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.15 }}
+            className="relative h-[400px] lg:h-[480px] glass-panel rounded-3xl overflow-hidden"
+          >
+            <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-cosmos-950/80 border border-white/10 text-xs text-cyan-300 font-mono">
+              Interactive 3D Neural Network
+            </div>
+            <NeuralNetwork3D />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Basic Uses of ChatGPT */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <h2 className="text-3xl font-extrabold text-white mb-2">
+            What Can <span className="gradient-text">ChatGPT</span> Do?
+          </h2>
+          <p className="text-slate-400 text-sm">
+            Basic everyday uses of ChatGPT across learning, writing, coding, and problem-solving.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {basicUses.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.06 }}
+                className="glass-panel rounded-2xl p-6 hover:border-cyan-400/40 transition"
+              >
+                <Icon className="w-7 h-7 text-cyan-400 mb-3" />
+                <h3 className="font-bold text-lg text-white mb-1.5">{item.title}</h3>
+                <p className="text-sm text-slate-300">{item.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Downside Icon-Only Social & Portfolio Links */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 flex justify-center">
+        <div className="inline-flex items-center gap-4 px-6 py-3.5 rounded-2xl glass-panel">
+          <a
+            href="https://krishnakumarp.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Portfolio"
+            title="Portfolio"
+            className="w-10 h-10 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/50 flex items-center justify-center text-cyan-300 transition hover:scale-110"
+          >
+            <Globe className="w-5 h-5" />
+          </a>
+          <a
+            href="mailto:krishnakumarp@gmail.com"
+            aria-label="Email"
+            title="Email"
+            className="w-10 h-10 rounded-xl bg-white/5 hover:bg-purple-500/20 border border-white/10 hover:border-purple-400/50 flex items-center justify-center text-purple-300 transition hover:scale-110"
+          >
+            <Mail className="w-5 h-5" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/krishnakumarp/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            className="w-10 h-10 rounded-xl bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/50 flex items-center justify-center text-sky-300 transition hover:scale-110"
+          >
+            <Linkedin className="w-5 h-5" />
+          </a>
+          <a
+            href="https://github.com/krishnakumarp"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            className="w-10 h-10 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/50 flex items-center justify-center text-emerald-300 transition hover:scale-110"
+          >
+            <Github className="w-5 h-5" />
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+};

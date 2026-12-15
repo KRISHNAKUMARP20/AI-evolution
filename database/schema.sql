@@ -1,0 +1,32 @@
+CREATE DATABASE IF NOT EXISTS gpt_universe;
+USE gpt_universe;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(64) NOT NULL UNIQUE,
+  email VARCHAR(128) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(32) DEFAULT 'USER',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS gpt_models (
+  id VARCHAR(32) PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  version VARCHAR(32) NOT NULL,
+  release_date VARCHAR(64),
+  parameters VARCHAR(64),
+  context_window VARCHAR(64),
+  architecture VARCHAR(128),
+  key_breakthrough TEXT,
+  description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS quiz_attempts (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT,
+  score INT NOT NULL,
+  total INT NOT NULL,
+  completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);

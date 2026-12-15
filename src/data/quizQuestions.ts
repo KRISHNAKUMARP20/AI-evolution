@@ -1,0 +1,78 @@
+import { QuizQuestion } from '../types/Quiz';
+
+export const quizQuestions: QuizQuestion[] = [
+  {
+    id: 1,
+    question: 'Which 2017 research paper introduced the Transformer architecture behind all GPT models?',
+    options: [
+      'Deep Residual Learning for Image Recognition',
+      'Attention Is All You Need',
+      'ImageNet Classification with Deep CNNs',
+      'Sequence to Sequence Learning with Neural Networks',
+    ],
+    correctIndex: 1,
+    explanation: '"Attention Is All You Need" (Vaswani et al., 2017) introduced self-attention, enabling parallel sequence training.',
+    category: 'Architecture',
+    difficulty: 'Beginner',
+  },
+  {
+    id: 2,
+    question: 'How many parameters did the original GPT-1 model (2018) have?',
+    options: ['117 Million', '1.5 Billion', '175 Billion', '1.76 Trillion'],
+    correctIndex: 0,
+    explanation: 'GPT-1 had 117M parameters and was trained on BookCorpus.',
+    category: 'Models',
+    difficulty: 'Beginner',
+  },
+  {
+    id: 3,
+    question: 'What training technique made ChatGPT (GPT-3.5) dramatically more helpful and aligned than raw GPT-3?',
+    options: [
+      'Dropout Regularization',
+      'Reinforcement Learning from Human Feedback (RLHF)',
+      'K-Means Clustering',
+      'Batch Normalization',
+    ],
+    correctIndex: 1,
+    explanation: 'RLHF uses human preference rankings to train a reward model and fine-tune responses via PPO.',
+    category: 'Training',
+    difficulty: 'Intermediate',
+  },
+  {
+    id: 4,
+    question: 'What does the "o" in GPT-4o stand for?',
+    options: ['Optimized', 'Open', 'Omni', 'Orchestrated'],
+    correctIndex: 2,
+    explanation: 'GPT-4o stands for "omni", reflecting native end-to-end training across text, audio, and vision.',
+    category: 'Models',
+    difficulty: 'Beginner',
+  },
+  {
+    id: 5,
+    question: 'Which capability emerged prominently with GPT-3 (175B parameters)?',
+    options: [
+      'In-context few-shot learning from prompts',
+      'Real-time 232ms voice synthesis',
+      'Native video generation',
+      'Quantum error correction',
+    ],
+    correctIndex: 0,
+    explanation: 'GPT-3 demonstrated that scaling to 175B parameters unlocked few-shot learning directly from prompt examples.',
+    category: 'Evolution',
+    difficulty: 'Intermediate',
+  },
+  {
+    id: 6,
+    question: 'In a Transformer, what is the role of Self-Attention?',
+    options: [
+      'Compressing images into JPEGs',
+      'Weighing the relevance of every token relative to every other token in context',
+      'Encrypting user prompts',
+      'Reducing GPU memory to zero',
+    ],
+    correctIndex: 1,
+    explanation: 'Self-attention computes Query-Key-Value similarity scores so each token attends to relevant context tokens.',
+    category: 'Architecture',
+    difficulty: 'Advanced',
+  },
+];
