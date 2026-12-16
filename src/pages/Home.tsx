@@ -10,11 +10,14 @@ import {
   FileText,
   Lightbulb,
   BarChart3,
-  Globe,
   Mail,
   Linkedin,
   Github,
   ArrowRight,
+  Cpu,
+  Layers,
+  Brain,
+  GraduationCap,
 } from 'lucide-react';
 import { NeuralNetwork3D } from '../components/architecture/NeuralNetwork3D';
 import { useAuth } from '../context/AuthContext';
@@ -52,13 +55,40 @@ const basicUses = [
   },
 ];
 
+const pipelineSteps = [
+  { step: '01', title: 'User Input', desc: 'You enter a question or prompt in natural language.' },
+  { step: '02', title: 'Tokenization', desc: 'Text is split into sub-word units called tokens.' },
+  { step: '03', title: 'Embeddings', desc: 'Tokens convert into numerical vectors capturing meaning.' },
+  { step: '04', title: 'Self-Attention', desc: 'Transformer layers weigh relationships between words.' },
+  { step: '05', title: 'Next-Token Prediction', desc: 'Model scores probabilities for the next token.' },
+  { step: '06', title: 'Response Generation', desc: 'Tokens stream into a clear, structured answer.' },
+];
+
+const studyPillars = [
+  {
+    icon: Brain,
+    title: 'What Does GPT Mean?',
+    desc: 'Generative (creates content), Pre-trained (learns from vast data), Transformer (2017 attention architecture).',
+  },
+  {
+    icon: Cpu,
+    title: 'ANI → AGI → ASI',
+    desc: 'ChatGPT is Narrow AI (ANI). AGI (human-level) and ASI (superintelligence) remain future research concepts.',
+  },
+  {
+    icon: Layers,
+    title: 'GPT-1 to GPT-6 Evolution',
+    desc: 'From 117M parameters in 2018 to multimodal GPT-4o, reasoning o-series, GPT-5, and agentic GPT-6.',
+  },
+];
+
 export const Home: React.FC = () => {
   const { user } = useAuth();
 
   return (
     <div className="relative overflow-hidden">
       {/* Hero Section */}
-      <section className="relative pt-12 pb-14 lg:pt-20 lg:pb-20">
+      <section className="relative pt-12 pb-16 lg:pt-20 lg:pb-24">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-900/30 via-cosmos-950 to-cosmos-950 -z-10" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
@@ -75,12 +105,12 @@ export const Home: React.FC = () => {
               </div>
               <div>
                 <div className="text-sm font-black tracking-wide gradient-text">GPT-UNIVERSE</div>
-                <div className="text-[11px] text-slate-400">AI &amp; ChatGPT Evolution Platform</div>
+                <div className="text-[11px] text-slate-400">Interactive AI Study &amp; Learning Hub</div>
               </div>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] mb-5">
-              The Complete{' '}
+              Master the{' '}
               <span className="gradient-text">Evolution of ChatGPT</span>
             </h1>
 
@@ -89,9 +119,8 @@ export const Home: React.FC = () => {
             </p>
 
             <p className="text-slate-300 text-base leading-relaxed mb-8 max-w-xl">
-              An interactive learning experience covering Artificial Intelligence, Transformer architecture,
-              RLHF training, and the complete GPT evolution from GPT-1 to GPT-5. Sign in to unlock the
-              complete 18-chapter AI Guide.
+              A modern, structured study platform covering Artificial Intelligence, Transformer architecture,
+              RLHF training, and the complete GPT evolution from GPT-1 to GPT-6.
             </p>
 
             <div className="flex flex-wrap gap-4">
@@ -138,6 +167,59 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* Core AI Study Pillars */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <GraduationCap className="w-4 h-4" />
+          <span>Core Study Foundations</span>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {studyPillars.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.08 }}
+                className="glass-panel rounded-2xl p-6 hover:border-purple-400/40 transition"
+              >
+                <Icon className="w-8 h-8 text-purple-400 mb-3" />
+                <h3 className="font-bold text-lg text-white mb-2">{pillar.title}</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">{pillar.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* How ChatGPT Works (6-Step Pipeline) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="glass-panel rounded-3xl p-8">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h2 className="text-3xl font-extrabold text-white mb-2">
+              How <span className="gradient-text">ChatGPT</span> Works
+            </h2>
+            <p className="text-slate-400 text-sm">
+              From your prompt to a generated response in 6 computational steps.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {pipelineSteps.map((s) => (
+              <div
+                key={s.step}
+                className="p-4 rounded-2xl bg-cosmos-800/60 border border-white/5 hover:border-cyan-400/30 transition"
+              >
+                <div className="text-xs font-mono text-cyan-400 mb-1">STEP {s.step}</div>
+                <div className="font-bold text-white mb-1">{s.title}</div>
+                <p className="text-xs text-slate-300">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Basic Uses of ChatGPT */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="text-center max-w-2xl mx-auto mb-10">
@@ -145,7 +227,7 @@ export const Home: React.FC = () => {
             What Can <span className="gradient-text">ChatGPT</span> Do?
           </h2>
           <p className="text-slate-400 text-sm">
-            Basic everyday uses of ChatGPT across learning, writing, coding, and problem-solving.
+            Everyday study, writing, coding, and problem-solving capabilities.
           </p>
         </div>
 
@@ -173,16 +255,6 @@ export const Home: React.FC = () => {
       {/* Downside Icon-Only Social & Portfolio Links */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 flex justify-center">
         <div className="inline-flex items-center gap-4 px-6 py-3.5 rounded-2xl glass-panel">
-          <a
-            href="https://krishnakumarp.netlify.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Portfolio"
-            title="Portfolio"
-            className="w-10 h-10 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/50 flex items-center justify-center text-cyan-300 transition hover:scale-110"
-          >
-            <Globe className="w-5 h-5" />
-          </a>
           <a
             href="mailto:krishnakumarp@gmail.com"
             aria-label="Email"

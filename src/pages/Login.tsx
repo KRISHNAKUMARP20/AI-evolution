@@ -3,7 +3,6 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Lock, Mail, Sparkles, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { isSupabaseConfigured } from '../services/supabase';
 
 export const Login: React.FC = () => {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -12,7 +11,7 @@ export const Login: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const { signIn, signUp } = useAuth();
+  const { signIn, signUp, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = (location.state as { from?: string })?.from || '/guide';
@@ -30,6 +29,12 @@ export const Login: React.FC = () => {
     }
   };
 
+  const handleGoogle = async () => {
+    setError(null);
+    const res = await signInWithGoogle();
+    if (res.error) setError(res.error);
+  };
+
   return (
     <div className="min-h-[78vh] flex items-center justify-center px-4 py-12">
       <motion.div
@@ -37,7 +42,7 @@ export const Login: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md glass-panel rounded-3xl p-8"
       >
-        <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-3 mb-5">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center">
             <Sparkles className="w-5 h-5 text-white" />
           </div>
@@ -45,18 +50,9 @@ export const Login: React.FC = () => {
             <h1 className="text-2xl font-black text-white">
               {isSignUp ? 'Create Account' : 'Sign In to GPT-UNIVERSE'}
             </h1>
-            <p className="text-xs text-slate-400">
-              Powered by Supabase Authentication
-            </p>
+            <p className="text-xs text-slate-400">Powered by Supabase Authentication</p>
           </div>
         </div>
-
-        {!isSupabaseConfigured && (
-          <div className="mb-5 p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs">
-            Supabase env keys not set in <code>.env</code> — running in local demo auth mode.
-            Enter any email &amp; password to unlock the Complete AI Guide.
-          </div>
-        )}
 
         {error && (
           <div className="mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-sm">
@@ -64,12 +60,37 @@ export const Login: React.FC = () => {
           </div>
         )}
 
+        <div className="space-y-2.5 mb-5">
+          <button
+            type="button"
+            onClick={handleGoogle}
+            className="w-full py-3 rounded-xl bg-white text-slate-900 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-100 transition"
+          >
+            Continue with Google
+          </button>
+          <button
+            type="button"
+            onClick={() => document.getElementById('email-input')?.focus()}
+            className="w-full py-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-cyan-500/25 transition"
+          >
+            <Mail className="w-4 h-4" />
+            Continue with Email
+          </button>
+        </div>
+
+        <div className="relative flex py-2 items-center mb-4">
+          <div className="flex-grow border-t border-white/10" />
+          <span className="flex-shrink mx-3 text-xs text-slate-500 uppercase">or with email</span>
+          <div className="flex-grow border-t border-white/10" />
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-semibold text-slate-300 mb-1.5">Email</label>
             <div className="relative">
               <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
+                id="email-input"
                 type="email"
                 required
                 value={email}

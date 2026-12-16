@@ -62,6 +62,19 @@ export const CompleteGuide: React.FC = () => {
         </p>
       </div>
 
+      {/* Mobile Quick Chapter Bar */}
+      <div className="lg:hidden mb-6 overflow-x-auto pb-2 flex gap-2">
+        {toc.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className="shrink-0 px-3 py-1.5 rounded-full glass-panel text-xs text-slate-300 hover:text-cyan-300 whitespace-nowrap"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+
       <div className="grid lg:grid-cols-4 gap-8 items-start">
         {/* Sticky Table of Contents */}
         <aside className="hidden lg:block lg:col-span-1 sticky top-24 glass-panel rounded-2xl p-4 max-h-[80vh] overflow-y-auto">
