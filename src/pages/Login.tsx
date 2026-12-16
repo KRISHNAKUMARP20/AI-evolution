@@ -48,7 +48,7 @@ export const Login: React.FC = () => {
           </div>
           <div>
             <h1 className="text-2xl font-black text-white">
-              {isSignUp ? 'Create Account' : 'Sign In to GPT-UNIVERSE'}
+              {isSignUp ? 'Create Account' : 'Sign In to AI EVOLUTION'}
             </h1>
             <p className="text-xs text-slate-400">Powered by Supabase Authentication</p>
           </div>

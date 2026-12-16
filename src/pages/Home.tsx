@@ -104,7 +104,7 @@ export const Home: React.FC = () => {
                 </div>
               </div>
               <div>
-                <div className="text-sm font-black tracking-wide gradient-text">GPT-UNIVERSE</div>
+                <div className="text-sm font-black tracking-wide gradient-text">AI EVOLUTION</div>
                 <div className="text-[11px] text-slate-400">Interactive AI Study &amp; Learning Hub</div>
               </div>
             </div>

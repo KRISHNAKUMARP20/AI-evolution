@@ -24,7 +24,7 @@ export const Navbar: React.FC = () => {
             </div>
           </div>
           <span className="font-extrabold tracking-tight text-lg gradient-text">
-            GPT-UNIVERSE
+            AI EVOLUTION
           </span>
         </Link>
 
