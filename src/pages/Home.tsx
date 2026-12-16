@@ -256,7 +256,7 @@ export const Home: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 flex justify-center">
         <div className="inline-flex items-center gap-4 px-6 py-3.5 rounded-2xl glass-panel">
           <a
-            href="mailto:krishnakumarp@gmail.com"
+            href="mailto:kk6308608@gmail.com"
             aria-label="Email"
             title="Email"
             className="w-10 h-10 rounded-xl bg-white/5 hover:bg-purple-500/20 border border-white/10 hover:border-purple-400/50 flex items-center justify-center text-purple-300 transition hover:scale-110"
@@ -264,7 +264,7 @@ export const Home: React.FC = () => {
             <Mail className="w-5 h-5" />
           </a>
           <a
-            href="https://www.linkedin.com/in/krishnakumarp/"
+            href="https://www.linkedin.com/in/pkrishnakumar-kk"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -274,7 +274,7 @@ export const Home: React.FC = () => {
             <Linkedin className="w-5 h-5" />
           </a>
           <a
-            href="https://github.com/krishnakumarp"
+            href="https://github.com/KRISHNAKUMARP20"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
