@@ -17,6 +17,7 @@ const toc = [
   { id: 'other-families', label: 'Codex, DALL-E, Whisper, Sora' },
   { id: 'evolution-stages', label: 'Evolution & Product Timeline' },
   { id: 'technologies', label: 'Core AI Technologies' },
+  { id: 'limitations', label: 'Limitations of ChatGPT' },
   { id: 'comparison-table', label: 'GPT-1 to GPT-6 Matrix' },
   { id: 'future', label: 'Future & Conclusion' },
 ];
@@ -45,16 +46,42 @@ const SectionCard: React.FC<{ id: string; badge?: string; title: string; childre
   </motion.section>
 );
 
-const SubGrid: React.FC<{ items: [string, string][] }> = ({ items }) => (
-  <div className="grid sm:grid-cols-2 gap-3 pt-1">
-    {items.map(([name, desc]) => (
-      <div key={name} className="p-4 rounded-2xl bg-cosmos-800/60 border border-white/5">
-        <div className="font-bold text-cyan-300 text-sm mb-1">{name}</div>
-        <div className="text-xs text-slate-300 leading-relaxed">{desc}</div>
-      </div>
-    ))}
-  </div>
-);
+const SubGrid: React.FC<{ items: [string, string][] }> = ({ items }) => {
+  const [openIdx, setOpenIdx] = React.useState<number | null>(null);
+
+  return (
+    <div className="grid sm:grid-cols-2 gap-3 pt-1">
+      {items.map(([name, desc], idx) => {
+        const isOpen = openIdx === idx;
+        return (
+          <button
+            key={name}
+            type="button"
+            onClick={() => setOpenIdx(isOpen ? null : idx)}
+            className={`text-left p-4 rounded-2xl border transition ${
+              isOpen
+                ? 'bg-cyan-500/10 border-cyan-400/50'
+                : 'bg-cosmos-800/60 border-white/5 hover:border-cyan-400/30'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <span className="font-bold text-cyan-300 text-sm">{name}</span>
+              <span className="text-[10px] font-mono text-slate-400">
+                {isOpen ? 'Hide' : 'Tap for purpose'}
+              </span>
+            </div>
+            <div className="text-xs text-slate-300 leading-relaxed">{desc}</div>
+            {isOpen && (
+              <div className="mt-2.5 pt-2.5 border-t border-white/10 text-[11px] text-emerald-300">
+                <strong>Purpose &amp; Use Case:</strong> {desc}
+              </div>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+};
 
 export const CompleteGuide: React.FC = () => {
   return (
@@ -106,15 +133,17 @@ export const CompleteGuide: React.FC = () => {
         <div className="lg:col-span-3 space-y-8">
           <SectionCard id="intro" badge="Overview" title="Introduction to ChatGPT">
             <p>
-              ChatGPT is an artificial intelligence conversational system developed by OpenAI, built on{' '}
+              ChatGPT is an artificial intelligence conversational assistant developed by OpenAI, built on{' '}
               <strong className="text-white">Generative Pre-trained Transformer (GPT)</strong> technology. It learns
               patterns from vast training data to understand questions, generate text, write programs, summarize
               information, and assist users through natural conversation.
             </p>
-            <p>
-              Its evolution spans from early generative pre-training in 2018 through human-feedback alignment (RLHF),
-              multimodal omni-models, deliberative reasoning, and autonomous agentic workflows in 2026.
-            </p>
+            <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs sm:text-sm">
+              <strong>Important Distinction:</strong> <strong>GPT-1, GPT-2, GPT-3, and GPT-4</strong> were{' '}
+              <strong>GPT model generations</strong>, not separate versions of the ChatGPT application.{' '}
+              <strong>ChatGPT itself launched on November 30, 2022</strong>, initially powered by{' '}
+              <strong>GPT-3.5</strong>.
+            </div>
           </SectionCard>
 
           <SectionCard id="gpt-1" badge="Early Generation • June 2018" title="GPT-1 – First Generation">
@@ -201,8 +230,11 @@ export const CompleteGuide: React.FC = () => {
             <p>
               GPT-3.5 introduced stronger instruction-following and conversational alignment using{' '}
               <strong className="text-white">Supervised Fine-Tuning (SFT)</strong> and{' '}
-              <strong className="text-white">RLHF (Reinforcement Learning from Human Feedback)</strong> with PPO.
-              On November 30, 2022, OpenAI launched ChatGPT publicly, bringing conversational AI to millions.
+              <strong className="text-white">RLHF (Reinforcement Learning from Human Feedback)</strong> with{' '}
+              <strong className="text-white">Proximal Policy Optimization (PPO)</strong>. A sibling model to{' '}
+              <strong className="text-white">InstructGPT</strong>, ChatGPT launched on November 30, 2022, with a
+              dialogue format able to answer follow-up questions, admit mistakes, challenge incorrect premises, and
+              reject inappropriate requests.
             </p>
             <SubGrid
               items={[
@@ -362,8 +394,50 @@ export const CompleteGuide: React.FC = () => {
             </div>
           </SectionCard>
 
+          <SectionCard id="limitations" badge="Responsible Use" title="Limitations of ChatGPT">
+            <p>Although ChatGPT is powerful, it has important limitations:</p>
+            <ul className="grid sm:grid-cols-2 gap-2 list-disc list-inside text-slate-300 text-xs sm:text-sm">
+              <li>It can generate plausible-sounding but incorrect answers (hallucinations).</li>
+              <li>Sensitive to prompt phrasing—small rewordings can change the answer.</li>
+              <li>Can be overly verbose or overuse certain phrases.</li>
+              <li>May guess user intent instead of asking clarifying questions.</li>
+              <li>It can produce biased responses from training data.</li>
+              <li>It does not always have access to real-time information.</li>
+              <li>AI-generated answers require human verification.</li>
+              <li>It cannot replace human judgment in every situation.</li>
+            </ul>
+          </SectionCard>
+
           <SectionCard id="comparison-table" badge="At a Glance" title="GPT-1 to GPT-6 Evolution Matrix">
-            <div className="overflow-x-auto">
+            {/* Mobile Tap-Friendly Cards */}
+            <div className="sm:hidden space-y-2.5">
+              {[
+                ['gpt-1', 'GPT-1', '2018', '117M params', 'Unsupervised pre-training + fine-tuning'],
+                ['gpt-2', 'GPT-2', '2019', '124M – 1.5B', 'Coherent paragraphs & zero-shot transfer'],
+                ['gpt-3', 'GPT-3', '2020', '175B params', 'In-context few-shot learning'],
+                ['gpt-3-5', 'GPT-3.5', '2022', '175B + RLHF', 'ChatGPT conversational alignment'],
+                ['gpt-4', 'GPT-4', '2023', 'MoE • 128K ctx', 'Complex reasoning & image input'],
+                ['gpt-4o', 'GPT-4o', '2024', 'Omni Unified', 'Native real-time voice & vision'],
+                ['o-series', 'o-Series', '2024–2025', 'Test-time compute', 'Deliberative multi-step reasoning'],
+                ['gpt-5', 'GPT-5', '2025', '5.0 – 5.6', 'Unified intelligence & agentic coding'],
+                ['gpt-6', 'GPT-6', '2026', '6.0 – 6.3', 'Autonomous workflows & persistent memory'],
+              ].map(([targetId, gen, yr, scale, brk]) => (
+                <a
+                  key={gen}
+                  href={`#${targetId}`}
+                  className="block p-3.5 rounded-2xl bg-cosmos-800/70 border border-white/10 active:scale-[0.99] transition"
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="font-bold text-cyan-300 underline">{gen}</span>
+                    <span className="text-xs font-mono text-slate-400">{yr} • {scale}</span>
+                  </div>
+                  <div className="text-xs text-slate-300">{brk}</div>
+                </a>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-white/10 text-cyan-300">
@@ -376,18 +450,22 @@ export const CompleteGuide: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-white/5">
                   {[
-                    ['GPT-1', '2018', '117M params', 'Text', 'Unsupervised pre-training + fine-tuning'],
-                    ['GPT-2', '2019', '124M – 1.5B', 'Text', 'Coherent paragraphs & zero-shot transfer'],
-                    ['GPT-3', '2020', '175B params', 'Text, Code', 'In-context few-shot learning'],
-                    ['GPT-3.5', '2022', '175B + RLHF', 'Text, Code', 'ChatGPT conversational alignment'],
-                    ['GPT-4', '2023', 'MoE • 128K ctx', 'Text, Vision', 'Complex reasoning & image input'],
-                    ['GPT-4o', '2024', 'Omni Unified', 'Text, Audio, Vision', 'Native real-time voice & vision'],
-                    ['o-Series', '2024–2025', 'Test-time compute', 'Text, Code, Math', 'Deliberative multi-step reasoning'],
-                    ['GPT-5', '2025', '5.0 – 5.6', 'Multimodal + Tools', 'Unified intelligence & agentic coding'],
-                    ['GPT-6', '2026', '6.0 – 6.3', 'Text, Vision, Audio, Video', 'Autonomous workflows & persistent memory'],
-                  ].map(([gen, yr, scale, mod, brk]) => (
-                    <tr key={gen}>
-                      <td className="py-2.5 pr-4 font-bold text-white">{gen}</td>
+                    ['gpt-1', 'GPT-1', '2018', '117M params', 'Text', 'Unsupervised pre-training + fine-tuning'],
+                    ['gpt-2', 'GPT-2', '2019', '124M – 1.5B', 'Text', 'Coherent paragraphs & zero-shot transfer'],
+                    ['gpt-3', 'GPT-3', '2020', '175B params', 'Text, Code', 'In-context few-shot learning'],
+                    ['gpt-3-5', 'GPT-3.5', '2022', '175B + RLHF', 'Text, Code', 'ChatGPT conversational alignment'],
+                    ['gpt-4', 'GPT-4', '2023', 'MoE • 128K ctx', 'Text, Vision', 'Complex reasoning & image input'],
+                    ['gpt-4o', 'GPT-4o', '2024', 'Omni Unified', 'Text, Audio, Vision', 'Native real-time voice & vision'],
+                    ['o-series', 'o-Series', '2024–2025', 'Test-time compute', 'Text, Code, Math', 'Deliberative multi-step reasoning'],
+                    ['gpt-5', 'GPT-5', '2025', '5.0 – 5.6', 'Multimodal + Tools', 'Unified intelligence & agentic coding'],
+                    ['gpt-6', 'GPT-6', '2026', '6.0 – 6.3', 'Text, Vision, Audio, Video', 'Autonomous workflows & persistent memory'],
+                  ].map(([targetId, gen, yr, scale, mod, brk]) => (
+                    <tr key={gen} className="hover:bg-white/5 transition">
+                      <td className="py-2.5 pr-4 font-bold">
+                        <a href={`#${targetId}`} className="text-cyan-300 underline decoration-cyan-500/40 hover:text-cyan-200">
+                          {gen}
+                        </a>
+                      </td>
                       <td className="py-2.5 pr-4 text-cyan-300 font-mono">{yr}</td>
                       <td className="py-2.5 pr-4 text-slate-300">{scale}</td>
                       <td className="py-2.5 pr-4 text-slate-300">{mod}</td>
@@ -411,6 +489,17 @@ export const CompleteGuide: React.FC = () => {
                 useful, capable, responsible, and accessible to humanity.&rdquo;
               </span>
             </div>
+            <p className="text-xs text-slate-400">
+              Official Reference:{' '}
+              <a
+                href="https://openai.com/index/chatgpt/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cyan-400 hover:underline"
+              >
+                Introducing ChatGPT &ndash; OpenAI
+              </a>
+            </p>
             <GptDocumentaryPlayer
               title="The Complete Evolution of GPT (2018–2026)"
               subtitle="Full Journey Documentary"

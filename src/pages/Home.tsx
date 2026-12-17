@@ -123,11 +123,11 @@ export const Home: React.FC = () => {
               human-feedback training, and the complete evolution of modern AI systems.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               {user ? (
                 <Link
                   to="/top-ai"
-                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:scale-[1.02] transition"
+                  className="w-full sm:w-auto justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:scale-[1.02] transition"
                 >
                   <Sparkles className="w-4 h-4" />
                   Open Top 5 AI
@@ -136,7 +136,7 @@ export const Home: React.FC = () => {
               ) : (
                 <Link
                   to="/login"
-                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:scale-[1.02] transition"
+                  className="w-full sm:w-auto justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:scale-[1.02] transition"
                 >
                   <Lock className="w-4 h-4" />
                   Sign In to Unlock Full Guide
@@ -146,7 +146,7 @@ export const Home: React.FC = () => {
 
               <Link
                 to="/timeline"
-                className="px-6 py-3.5 rounded-xl glass-panel text-slate-200 font-semibold hover:border-cyan-400/40 transition"
+                className="w-full sm:w-auto text-center px-6 py-3.5 rounded-xl glass-panel text-slate-200 font-semibold hover:border-cyan-400/40 transition"
               >
                 View Timeline
               </Link>
