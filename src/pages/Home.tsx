@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Sparkles,
   Lock,
@@ -84,6 +84,13 @@ const studyPillars = [
 
 export const Home: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (user) {
+      navigate('/top-ai', { replace: true });
+    }
+  }, [user, navigate]);
 
   return (
     <div className="relative overflow-hidden">

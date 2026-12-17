@@ -1,13 +1,17 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Sparkles, LogIn, LogOut } from 'lucide-react';
+import { Sparkles, LogIn, LogOut, Moon, Sun, Monitor } from 'lucide-react';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 
 export const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const progress = useScrollProgress();
   const { user, signOut } = useAuth();
+  const { theme, cycleTheme } = useTheme();
+
+  const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : Monitor;
 
   const handleSignOut = async () => {
     await signOut();
@@ -29,6 +33,16 @@ export const Navbar: React.FC = () => {
         </Link>
 
         <nav className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={cycleTheme}
+            title={`Theme: ${theme}`}
+            aria-label={`Theme: ${theme}`}
+            className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyan-300 transition flex items-center gap-1"
+          >
+            <ThemeIcon className="w-4 h-4" />
+          </button>
+
           {user ? (
             <div className="flex items-center gap-2">
               <Link
