@@ -6,6 +6,7 @@ import { MainLayout } from './layouts/MainLayout';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { Home } from './pages/Home';
 import { Login } from './pages/Login';
+import { Top5AI } from './pages/Top5AI';
 import { CompleteGuide } from './pages/CompleteGuide';
 import { GPTTimeline } from './pages/GPTTimeline';
 import { ModelExplorer } from './pages/ModelExplorer';
@@ -24,6 +25,14 @@ export function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
+              <Route
+                path="/top-ai"
+                element={
+                  <ProtectedRoute>
+                    <Top5AI />
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/guide"
                 element={

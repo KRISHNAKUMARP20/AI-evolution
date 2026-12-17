@@ -74,8 +74,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('gpt_universe_demo_user', JSON.stringify(demoUser));
       return { error: null };
     }
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return { error: error ? error.message : null };
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) return { error: error.message };
+    if (data.user) {
+      const userEmail = data.user.email || email;
+      setUser({
+        id: data.user.id,
+        email: userEmail,
+        username: userEmail.split('@')[0],
+      });
+    }
+    return { error: null };
   };
 
   const signUp = async (email: string, password: string) => {
@@ -85,8 +94,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('gpt_universe_demo_user', JSON.stringify(demoUser));
       return { error: null };
     }
-    const { error } = await supabase.auth.signUp({ email, password });
-    return { error: error ? error.message : null };
+    const { data, error } = await supabase.auth.signUp({ email, password });
+    if (error) return { error: error.message };
+    if (data.session?.user) {
+      const userEmail = data.session.user.email || email;
+      setUser({
+        id: data.session.user.id,
+        email: userEmail,
+        username: userEmail.split('@')[0],
+      });
+    } else if (data.user && !data.session) {
+      return { error: 'Account created! Please check your email to confirm, or disable Confirm Email in Supabase.' };
+    }
+    return { error: null };
   };
 
   const signInWithGoogle = async () => {
@@ -95,7 +115,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: `${window.location.origin}/guide` },
+      options: { redirectTo: `${window.location.origin}/top-ai` },
     });
     return { error: error ? error.message : null };
   };

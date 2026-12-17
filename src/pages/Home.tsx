@@ -59,7 +59,7 @@ const pipelineSteps = [
   { step: '01', title: 'User Input', desc: 'You enter a question or prompt in natural language.' },
   { step: '02', title: 'Tokenization', desc: 'Text is split into sub-word units called tokens.' },
   { step: '03', title: 'Embeddings', desc: 'Tokens convert into numerical vectors capturing meaning.' },
-  { step: '04', title: 'Self-Attention', desc: 'Transformer layers weigh relationships between words.' },
+  { step: '04', title: 'Self-Attention', desc: 'Neural layers weigh relationships between words.' },
   { step: '05', title: 'Next-Token Prediction', desc: 'Model scores probabilities for the next token.' },
   { step: '06', title: 'Response Generation', desc: 'Tokens stream into a clear, structured answer.' },
 ];
@@ -67,18 +67,18 @@ const pipelineSteps = [
 const studyPillars = [
   {
     icon: Brain,
-    title: 'What Does GPT Mean?',
-    desc: 'Generative (creates content), Pre-trained (learns from vast data), Transformer (2017 attention architecture).',
+    title: 'What Is Artificial Intelligence?',
+    desc: 'Systems capable of learning patterns, reasoning, understanding language, and assisting humans.',
   },
   {
     icon: Cpu,
     title: 'ANI → AGI → ASI',
-    desc: 'ChatGPT is Narrow AI (ANI). AGI (human-level) and ASI (superintelligence) remain future research concepts.',
+    desc: 'Modern AI is Narrow AI (ANI). AGI (human-level) and ASI (superintelligence) remain future research concepts.',
   },
   {
     icon: Layers,
-    title: 'GPT-1 to GPT-6 Evolution',
-    desc: 'From 117M parameters in 2018 to multimodal GPT-4o, reasoning o-series, GPT-5, and agentic GPT-6.',
+    title: 'AI Evolution (2018–2026)',
+    desc: 'From early language models in 2018 to multimodal, reasoning, and autonomous agentic AI systems.',
   },
 ];
 
@@ -111,26 +111,26 @@ export const Home: React.FC = () => {
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] mb-5">
               Master the{' '}
-              <span className="gradient-text">Evolution of ChatGPT</span>
+              <span className="gradient-text">Evolution of AI</span>
             </h1>
 
             <p className="text-cyan-300/90 font-semibold text-base sm:text-lg mb-4">
-              &ldquo;Explore GPT UNIVERSE &ndash; Discover the technology, understand the models, and follow the evolution of Artificial Intelligence.&rdquo;
+              &ldquo;Explore AI EVOLUTION &ndash; Discover the technology, understand the models, and follow the evolution of Artificial Intelligence.&rdquo;
             </p>
 
             <p className="text-slate-300 text-base leading-relaxed mb-8 max-w-xl">
-              A modern, structured study platform covering Artificial Intelligence, Transformer architecture,
-              RLHF training, and the complete GPT evolution from GPT-1 to GPT-6.
+              A modern, structured study platform covering Artificial Intelligence, neural architectures,
+              human-feedback training, and the complete evolution of modern AI systems.
             </p>
 
             <div className="flex flex-wrap gap-4">
               {user ? (
                 <Link
-                  to="/guide"
+                  to="/top-ai"
                   className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:scale-[1.02] transition"
                 >
-                  <BookOpen className="w-4 h-4" />
-                  Open Complete AI Guide
+                  <Sparkles className="w-4 h-4" />
+                  Open Top 5 AI
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               ) : (
@@ -199,7 +199,7 @@ export const Home: React.FC = () => {
         <div className="glass-panel rounded-3xl p-8">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="text-3xl font-extrabold text-white mb-2">
-              How <span className="gradient-text">ChatGPT</span> Works
+              How <span className="gradient-text">AI</span> Works
             </h2>
             <p className="text-slate-400 text-sm">
               From your prompt to a generated response in 6 computational steps.
@@ -220,11 +220,11 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Basic Uses of ChatGPT */}
+      {/* Basic Uses of AI */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-3xl font-extrabold text-white mb-2">
-            What Can <span className="gradient-text">ChatGPT</span> Do?
+            What Can <span className="gradient-text">AI</span> Do?
           </h2>
           <p className="text-slate-400 text-sm">
             Everyday study, writing, coding, and problem-solving capabilities.

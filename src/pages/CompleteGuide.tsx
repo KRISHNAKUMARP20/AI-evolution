@@ -17,6 +17,7 @@ const toc = [
   { id: 'other-families', label: 'Codex, DALL-E, Whisper, Sora' },
   { id: 'evolution-stages', label: 'Evolution & Product Timeline' },
   { id: 'technologies', label: 'Core AI Technologies' },
+  { id: 'comparison-table', label: 'GPT-1 to GPT-6 Matrix' },
   { id: 'future', label: 'Future & Conclusion' },
 ];
 
@@ -358,6 +359,43 @@ export const CompleteGuide: React.FC = () => {
                   {tech}
                 </span>
               ))}
+            </div>
+          </SectionCard>
+
+          <SectionCard id="comparison-table" badge="At a Glance" title="GPT-1 to GPT-6 Evolution Matrix">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-white/10 text-cyan-300">
+                    <th className="py-2.5 pr-4">Generation</th>
+                    <th className="py-2.5 pr-4">Year</th>
+                    <th className="py-2.5 pr-4">Scale / Focus</th>
+                    <th className="py-2.5 pr-4">Modalities</th>
+                    <th className="py-2.5">Key Breakthrough</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {[
+                    ['GPT-1', '2018', '117M params', 'Text', 'Unsupervised pre-training + fine-tuning'],
+                    ['GPT-2', '2019', '124M – 1.5B', 'Text', 'Coherent paragraphs & zero-shot transfer'],
+                    ['GPT-3', '2020', '175B params', 'Text, Code', 'In-context few-shot learning'],
+                    ['GPT-3.5', '2022', '175B + RLHF', 'Text, Code', 'ChatGPT conversational alignment'],
+                    ['GPT-4', '2023', 'MoE • 128K ctx', 'Text, Vision', 'Complex reasoning & image input'],
+                    ['GPT-4o', '2024', 'Omni Unified', 'Text, Audio, Vision', 'Native real-time voice & vision'],
+                    ['o-Series', '2024–2025', 'Test-time compute', 'Text, Code, Math', 'Deliberative multi-step reasoning'],
+                    ['GPT-5', '2025', '5.0 – 5.6', 'Multimodal + Tools', 'Unified intelligence & agentic coding'],
+                    ['GPT-6', '2026', '6.0 – 6.3', 'Text, Vision, Audio, Video', 'Autonomous workflows & persistent memory'],
+                  ].map(([gen, yr, scale, mod, brk]) => (
+                    <tr key={gen}>
+                      <td className="py-2.5 pr-4 font-bold text-white">{gen}</td>
+                      <td className="py-2.5 pr-4 text-cyan-300 font-mono">{yr}</td>
+                      <td className="py-2.5 pr-4 text-slate-300">{scale}</td>
+                      <td className="py-2.5 pr-4 text-slate-300">{mod}</td>
+                      <td className="py-2.5 text-slate-300">{brk}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </SectionCard>
 

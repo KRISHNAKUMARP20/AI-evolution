@@ -30,13 +30,22 @@ export const Navbar: React.FC = () => {
 
         <nav className="flex items-center gap-3">
           {user ? (
-            <button
-              onClick={handleSignOut}
-              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 text-slate-200 text-sm font-semibold flex items-center gap-1.5 transition"
-            >
-              <LogOut className="w-4 h-4" />
-              Sign Out
-            </button>
+            <div className="flex items-center gap-2.5">
+              <Link
+                to="/top-ai"
+                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-sm font-semibold shadow-lg shadow-cyan-500/20 hover:opacity-90 transition flex items-center gap-1.5"
+              >
+                <Sparkles className="w-4 h-4" />
+                Top 5 AI
+              </Link>
+              <button
+                onClick={handleSignOut}
+                className="px-4 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 text-slate-200 text-sm font-semibold flex items-center gap-1.5 transition"
+              >
+                <LogOut className="w-4 h-4" />
+                Sign Out
+              </button>
+            </div>
           ) : (
             <Link
               to="/login"
