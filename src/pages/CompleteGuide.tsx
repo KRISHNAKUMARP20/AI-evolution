@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { BookOpen, Sparkles, Cpu, Layers, Code2, Image, Mic, Video, Rocket } from 'lucide-react';
+import { BookOpen, Sparkles, Cpu, Layers, Code2, Image, Mic, Video, Rocket, Search } from 'lucide-react';
 import { GptDocumentaryPlayer } from '../components/animations/GptDocumentaryPlayer';
 
 const toc = [
@@ -84,6 +84,11 @@ const SubGrid: React.FC<{ items: [string, string][] }> = ({ items }) => {
 };
 
 export const CompleteGuide: React.FC = () => {
+  const [search, setSearch] = React.useState('');
+  const filteredToc = toc.filter((item) =>
+    item.label.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="mb-10 text-center max-w-3xl mx-auto">
@@ -94,14 +99,24 @@ export const CompleteGuide: React.FC = () => {
         <h1 className="text-3xl sm:text-5xl font-black text-white mb-3">
           ChatGPT <span className="gradient-text">Evolution</span>
         </h1>
-        <p className="text-slate-400">
+        <p className="text-slate-400 mb-6">
           From GPT-1 in 2018 to GPT-6 in 2026 — every generation, subdivision, reasoning model, and specialized AI family explained clearly.
         </p>
+        <div className="relative max-w-md mx-auto">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search chapters (e.g. GPT-4o, RLHF, GPT-6)..."
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl glass-panel text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+          />
+        </div>
       </div>
 
       {/* Mobile Quick Chapter Bar */}
       <div className="lg:hidden mb-6 overflow-x-auto pb-2 flex gap-2">
-        {toc.map((item) => (
+        {filteredToc.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
@@ -118,7 +133,7 @@ export const CompleteGuide: React.FC = () => {
             Evolution Chapters
           </div>
           <nav className="space-y-1">
-            {toc.map((item) => (
+            {filteredToc.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
@@ -244,6 +259,18 @@ export const CompleteGuide: React.FC = () => {
                 ['RLHF Process', 'Model generates answers → humans rank them → reward model trains better responses.'],
               ]}
             />
+            <GptDocumentaryPlayer
+              title="GPT-3.5 & ChatGPT Launch (Nov 30, 2022)"
+              subtitle="RLHF & Conversational AI"
+              themeColor="#10b981"
+              captions={[
+                'November 30, 2022: GPT-3.5 powers the public launch of ChatGPT.',
+                'Supervised Fine-Tuning & RLHF align responses with human preferences.',
+                'Dialogue format answers follow-ups, admits mistakes, and writes code.',
+                'Conversational AI reaches millions worldwide.',
+              ]}
+              prompt="Create a cinematic historical documentary about GPT-3.5 and the launch of ChatGPT on November 30, 2022 with RLHF animations."
+            />
           </SectionCard>
 
           <SectionCard id="gpt-4" badge="Advanced Generation • March 14, 2023" title="GPT-4 – Fifth Generation">
@@ -258,6 +285,17 @@ export const CompleteGuide: React.FC = () => {
                 ['GPT-4 Turbo', 'Faster, cost-efficient API model with longer context.'],
                 ['GPT-4 Vision', 'Analyzes photographs, diagrams, and screenshots.'],
               ]}
+            />
+            <GptDocumentaryPlayer
+              title="GPT-4 Documentary (2023)"
+              subtitle="Multimodal Vision & Deep Reasoning"
+              themeColor="#22d3ee"
+              captions={[
+                'March 14, 2023: GPT-4 elevates reasoning, coding, and reliability.',
+                'GPT-4 32K & Turbo expand context windows for large documents.',
+                'GPT-4 Vision unlocks photograph, diagram, and screenshot analysis.',
+              ]}
+              prompt="Create a futuristic documentary about GPT-4 (2023) showing mathematical reasoning, coding, and image understanding."
             />
           </SectionCard>
 
@@ -274,6 +312,17 @@ export const CompleteGuide: React.FC = () => {
                 ['GPT-4.5 (2025)', 'Research preview focused on writing, creativity, and broader knowledge.'],
               ]}
             />
+            <GptDocumentaryPlayer
+              title="GPT-4o & GPT-4.x Documentary (2024–2025)"
+              subtitle="Omni-Modal Text, Audio & Vision"
+              themeColor="#ec4899"
+              captions={[
+                'May 13, 2024: GPT-4o unifies text, audio, and vision in one model.',
+                'Real-time voice conversations respond with natural speed.',
+                'GPT-4.1, Mini, Nano, and GPT-4.5 refine coding and creativity.',
+              ]}
+              prompt="Create a documentary about GPT-4o (2024) showing text, photographs, and audio waveforms merging into one AI system."
+            />
           </SectionCard>
 
           <SectionCard id="o-series" badge="Reasoning Generation • 2024–2025" title="OpenAI o-Series Reasoning Models">
@@ -286,6 +335,17 @@ export const CompleteGuide: React.FC = () => {
                 ['o1 Preview / o1 / o1 Mini / o1 Pro', 'Introduced extended test-time reasoning for math, science, and complex coding.'],
                 ['o3 Mini / o3 / o3 Pro & o4 Mini', 'Advanced reasoning with tool use, balancing speed, cost, and deep problem-solving.'],
               ]}
+            />
+            <GptDocumentaryPlayer
+              title="OpenAI o-Series Reasoning (2024–2025)"
+              subtitle="Test-Time Compute & Multi-Step Analysis"
+              themeColor="#f59e0b"
+              captions={[
+                '2024–2025: The o-series shifts AI toward deliberate problem solving.',
+                'o1, o3, and o4-mini spend extra compute on math, science, and code.',
+                'Complex problems are broken down into verified step-by-step pathways.',
+              ]}
+              prompt="Create a cinematic AI documentary about OpenAI o1, o3, and o4-mini reasoning models solving complex equations."
             />
           </SectionCard>
 
@@ -304,6 +364,17 @@ export const CompleteGuide: React.FC = () => {
                 ['GPT-5.6 (Sol / Terra / Luna)', 'Sol (flagship reasoning & cybersecurity), Terra (balanced), Luna (high-volume).'],
               ]}
             />
+            <GptDocumentaryPlayer
+              title="GPT-5 Generation (2025)"
+              subtitle="5.0 → 5.6 Unified Intelligence & Codex"
+              themeColor="#a855f7"
+              captions={[
+                'August 2025: GPT-5 unifies general intelligence and deep reasoning.',
+                'GPT-5.1 to 5.6 introduce Codex, computer-use, and Sol/Terra/Luna tiers.',
+                'AI transitions into an active partner for software engineering and research.',
+              ]}
+              prompt="Create a cinematic documentary about GPT-5 (2025), GPT-5.1 Codex, and GPT-5.6 Sol/Terra/Luna."
+            />
           </SectionCard>
 
           <SectionCard id="gpt-6" badge="Advanced Generation • 2026" title="GPT-6 Generation (6.0 – 6.3)">
@@ -320,6 +391,17 @@ export const CompleteGuide: React.FC = () => {
                 ['GPT-6 Rosalind Research', 'Specialized for multi-step life-sciences research in approved organizations.'],
                 ['GPT-6 Cyber', 'Specialized for authorized cybersecurity research and vulnerability verification.'],
               ]}
+            />
+            <GptDocumentaryPlayer
+              title="GPT-6 Generation (2026)"
+              subtitle="Astra, Sol, Luna & Persistent Agentic AI"
+              themeColor="#06b6d4"
+              captions={[
+                '2026: GPT-6 Astra, Sol, and Luna power persistent agentic workflows.',
+                'GPT-6.3 Astra unifies image, audio, video, and long-project reasoning.',
+                'Rosalind Research and Cyber advance science and security with human oversight.',
+              ]}
+              prompt="Create a futuristic cinematic documentary about GPT-6 (2026) connecting to a digital globe."
             />
           </SectionCard>
 
