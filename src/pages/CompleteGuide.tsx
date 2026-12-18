@@ -237,18 +237,17 @@ export const CompleteGuide: React.FC = () => {
                 ['Davinci', 'Most capable original GPT-3 engine for complex generation and instruction following.'],
               ]}
             />
-            <GptDocumentaryPlayer
-              title="GPT-3 Documentary (2020)"
-              subtitle="175 Billion Parameters • Few-Shot Learning"
-              themeColor="#a855f7"
-              captions={[
-                '2020: 175 billion parameters illuminate four branches: Ada, Babbage, Curie, and Davinci.',
-                'Zero-shot, one-shot, and few-shot learning appear on holographic displays.',
-                'A single model switches seamlessly between writing, coding, and translation.',
-                'The network transforms into a conversational interface for ChatGPT.',
-              ]}
-              prompt="Create a cinematic documentary about GPT-3 (2020). Show the number 175 billion and four branches: Ada, Babbage, Curie, and Davinci..."
-            />
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/gpt-3.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
+            </div>
           </SectionCard>
 
           <SectionCard id="gpt-3-5" badge="The Beginning of ChatGPT • Nov 30, 2022" title="GPT-3.5 & ChatGPT Launch">
