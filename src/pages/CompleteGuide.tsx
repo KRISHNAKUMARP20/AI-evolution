@@ -210,18 +210,17 @@ export const CompleteGuide: React.FC = () => {
                 ['GPT-2 XL (~1.5B)', 'Largest GPT-2 variant producing detailed, coherent paragraphs.'],
               ]}
             />
-            <GptDocumentaryPlayer
-              title="GPT-2 Documentary (2019)"
-              subtitle="Small → Medium → Large → XL"
-              themeColor="#818cf8"
-              captions={[
-                'GPT-1 expands into four progressively larger glowing networks: Small, Medium, Large, and XL.',
-                'Digital words flow into coherent paragraphs and long-form stories.',
-                'Responsible AI discussions emerge around synthetic text.',
-                'The network scales dramatically toward GPT-3.',
-              ]}
-              prompt="Create a futuristic documentary video about GPT-2 (2019). Show four sequential model-size visualizations: Small, Medium, Large, and XL..."
-            />
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/gpt-2.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
+            </div>
           </SectionCard>
 
           <SectionCard id="gpt-3" badge="Early Generation • May 2020" title="GPT-3 – Third Generation (175B)">
