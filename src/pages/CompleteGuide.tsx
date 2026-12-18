@@ -17,6 +17,7 @@ const toc = [
   { id: 'other-families', label: 'Codex, DALL-E, Whisper, Sora' },
   { id: 'evolution-stages', label: 'Evolution & Product Timeline' },
   { id: 'technologies', label: 'Core AI Technologies' },
+  { id: 'architecture-features', label: 'Architecture & Features' },
   { id: 'limitations', label: 'Limitations of ChatGPT' },
   { id: 'comparison-table', label: 'GPT-1 to GPT-6 Matrix' },
   { id: 'future', label: 'Future & Conclusion' },
@@ -158,6 +159,17 @@ export const CompleteGuide: React.FC = () => {
               <strong>GPT model generations</strong>, not separate versions of the ChatGPT application.{' '}
               <strong>ChatGPT itself launched on November 30, 2022</strong>, initially powered by{' '}
               <strong>GPT-3.5</strong>.
+            </div>
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/intro-chatgpt.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
             </div>
           </SectionCard>
 
@@ -474,6 +486,17 @@ export const CompleteGuide: React.FC = () => {
                 </span>
               ))}
             </div>
+          </SectionCard>
+
+          <SectionCard id="architecture-features" badge="Deep Dive" title="Architecture, Tokenization &amp; ChatGPT Features">
+            <SubGrid
+              items={[
+                ['Tokenization', 'Splits text into sub-word units (tokens) using Byte-Pair Encoding (BPE) so models process language mathematically.'],
+                ['Transformer & Self-Attention', '2017 architecture that weighs relationships between all tokens in context simultaneously.'],
+                ['Neural Networks & Pre-Training', 'Multi-layer networks learn grammar, facts, and reasoning by predicting next tokens across massive corpora.'],
+                ['ChatGPT Product Features', 'Memory across chats, Advanced Voice Mode, File & Image Uploads, Web Search, Canvas, and Data Analysis.'],
+              ]}
+            />
           </SectionCard>
 
           <SectionCard id="limitations" badge="Responsible Use" title="Limitations of ChatGPT">

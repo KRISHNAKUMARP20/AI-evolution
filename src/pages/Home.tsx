@@ -94,10 +94,19 @@ export const Home: React.FC = () => {
 
   return (
     <div className="relative overflow-hidden">
-      {/* Hero Section */}
-      <section className="relative pt-12 pb-16 lg:pt-20 lg:pb-24">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-900/30 via-cosmos-950 to-cosmos-950 -z-10" />
+      {/* Full-Page Fixed Looping Background Video */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        src="/videos/hero-bg.mp4"
+        className="fixed inset-0 w-full h-full object-cover opacity-35 z-0 pointer-events-none"
+      />
+      <div className="fixed inset-0 bg-cosmos-950/45 z-0 pointer-events-none" />
 
+      {/* Hero Section */}
+      <section className="relative z-10 pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -175,7 +184,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Core AI Study Pillars */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
           <GraduationCap className="w-4 h-4" />
           <span>Core Study Foundations</span>
@@ -202,7 +211,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* How ChatGPT Works (6-Step Pipeline) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="glass-panel rounded-3xl p-8">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="text-3xl font-extrabold text-white mb-2">
@@ -228,7 +237,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Basic Uses of AI */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-3xl font-extrabold text-white mb-2">
             What Can <span className="gradient-text">AI</span> Do?
@@ -260,7 +269,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Downside Icon-Only Social & Portfolio Links */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 flex justify-center">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 flex justify-center">
         <div className="inline-flex items-center gap-4 px-6 py-3.5 rounded-2xl glass-panel">
           <a
             href="mailto:kk6308608@gmail.com"

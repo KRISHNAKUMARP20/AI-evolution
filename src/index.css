@@ -17,6 +17,70 @@
   @apply bg-cosmos-900/70 backdrop-blur-xl border border-white/10 shadow-2xl;
 }
 
+/* Light Mode Overrides when html does not have .dark */
+html:not(.dark) body,
+html:not(.dark) .bg-cosmos-950,
+html:not(.dark) .bg-cosmos-950\/80,
+html:not(.dark) .bg-cosmos-950\/90 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) .glass-panel {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1) !important;
+}
+
+html:not(.dark) .bg-cosmos-800\/60,
+html:not(.dark) .bg-cosmos-800\/70,
+html:not(.dark) .bg-cosmos-800\/80 {
+  background-color: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html:not(.dark) .text-white,
+html:not(.dark) .text-slate-100,
+html:not(.dark) .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-slate-400 {
+  color: #64748b !important;
+}
+
+html:not(.dark) .gradient-text {
+  background-image: linear-gradient(to right, #2563eb, #7c3aed, #0d9488) !important;
+}
+
+html:not(.dark) .text-cyan-300,
+html:not(.dark) .text-cyan-200,
+html:not(.dark) .text-cyan-400 {
+  color: #0284c7 !important;
+}
+
+html:not(.dark) .text-emerald-300 {
+  color: #059669 !important;
+}
+
+html:not(.dark) .text-purple-300,
+html:not(.dark) .text-purple-400 {
+  color: #7c3aed !important;
+}
+
+html:not(.dark) .text-amber-200,
+html:not(.dark) .text-amber-300 {
+  color: #b45309 !important;
+}
+
+html:not(.dark) .bg-gradient-to-r.text-white {
+  color: #ffffff !important;
+}
+
 .gradient-text {
   @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400;
 }
