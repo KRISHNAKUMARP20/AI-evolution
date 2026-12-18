@@ -184,18 +184,17 @@ export const CompleteGuide: React.FC = () => {
                 ['Main Capabilities', 'Text generation, basic language understanding, question answering, classification, and sentence relationship prediction.'],
               ]}
             />
-            <GptDocumentaryPlayer
-              title="GPT-1 Documentary (2018)"
-              subtitle="Transformer & Unsupervised Pre-Training"
-              themeColor="#38bdf8"
-              captions={[
-                '2018: Tiny glowing particles connect into a Transformer neural network.',
-                'Words and sentences flow through interconnected neural layers.',
-                'The model learns grammar and language patterns from large text corpora.',
-                'The network expands, paving the way for GPT-2.',
-              ]}
-              prompt="Create a cinematic AI technology documentary about GPT-1, introduced in 2018. Start with a completely dark futuristic environment. Tiny glowing blue digital particles slowly appear and connect to form a neural network..."
-            />
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/gpt-1.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
+            </div>
           </SectionCard>
 
           <SectionCard id="gpt-2" badge="Early Generation • February 2019" title="GPT-2 – Second Generation">
