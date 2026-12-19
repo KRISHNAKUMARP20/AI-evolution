@@ -163,11 +163,10 @@ export const CompleteGuide: React.FC = () => {
             <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
               <video
                 src="/videos/intro-chatgpt.mp4"
-                autoPlay
                 loop
-                muted
                 playsInline
                 controls
+                preload="metadata"
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -187,11 +186,10 @@ export const CompleteGuide: React.FC = () => {
             <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
               <video
                 src="/videos/gpt-1.mp4"
-                autoPlay
                 loop
-                muted
                 playsInline
                 controls
+                preload="metadata"
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -213,11 +211,10 @@ export const CompleteGuide: React.FC = () => {
             <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
               <video
                 src="/videos/gpt-2.mp4"
-                autoPlay
                 loop
-                muted
                 playsInline
                 controls
+                preload="metadata"
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -240,11 +237,10 @@ export const CompleteGuide: React.FC = () => {
             <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
               <video
                 src="/videos/gpt-3.mp4"
-                autoPlay
                 loop
-                muted
                 playsInline
                 controls
+                preload="metadata"
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
