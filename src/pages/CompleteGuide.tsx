@@ -314,17 +314,16 @@ export const CompleteGuide: React.FC = () => {
                 ['GPT-4.5 (2025)', 'Research preview focused on writing, creativity, and broader knowledge.'],
               ]}
             />
-            <GptDocumentaryPlayer
-              title="GPT-4o & GPT-4.x Documentary (2024–2025)"
-              subtitle="Omni-Modal Text, Audio & Vision"
-              themeColor="#ec4899"
-              captions={[
-                'May 13, 2024: GPT-4o unifies text, audio, and vision in one model.',
-                'Real-time voice conversations respond with natural speed.',
-                'GPT-4.1, Mini, Nano, and GPT-4.5 refine coding and creativity.',
-              ]}
-              prompt="Create a documentary about GPT-4o (2024) showing text, photographs, and audio waveforms merging into one AI system."
-            />
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/gpt-4o.mp4"
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
+            </div>
           </SectionCard>
 
           <SectionCard id="o-series" badge="Reasoning Generation • 2024–2025" title="OpenAI o-Series Reasoning Models">
@@ -338,17 +337,16 @@ export const CompleteGuide: React.FC = () => {
                 ['o3 Mini / o3 / o3 Pro & o4 Mini', 'Advanced reasoning with tool use, balancing speed, cost, and deep problem-solving.'],
               ]}
             />
-            <GptDocumentaryPlayer
-              title="OpenAI o-Series Reasoning (2024–2025)"
-              subtitle="Test-Time Compute & Multi-Step Analysis"
-              themeColor="#f59e0b"
-              captions={[
-                '2024–2025: The o-series shifts AI toward deliberate problem solving.',
-                'o1, o3, and o4-mini spend extra compute on math, science, and code.',
-                'Complex problems are broken down into verified step-by-step pathways.',
-              ]}
-              prompt="Create a cinematic AI documentary about OpenAI o1, o3, and o4-mini reasoning models solving complex equations."
-            />
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/o-series.mp4"
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
+            </div>
           </SectionCard>
 
           <SectionCard id="gpt-5" badge="Next Generation • 2025" title="GPT-5 Generation (5.0 – 5.6)">
@@ -366,17 +364,16 @@ export const CompleteGuide: React.FC = () => {
                 ['GPT-5.6 (Sol / Terra / Luna)', 'Sol (flagship reasoning & cybersecurity), Terra (balanced), Luna (high-volume).'],
               ]}
             />
-            <GptDocumentaryPlayer
-              title="GPT-5 Generation (2025)"
-              subtitle="5.0 → 5.6 Unified Intelligence & Codex"
-              themeColor="#a855f7"
-              captions={[
-                'August 2025: GPT-5 unifies general intelligence and deep reasoning.',
-                'GPT-5.1 to 5.6 introduce Codex, computer-use, and Sol/Terra/Luna tiers.',
-                'AI transitions into an active partner for software engineering and research.',
-              ]}
-              prompt="Create a cinematic documentary about GPT-5 (2025), GPT-5.1 Codex, and GPT-5.6 Sol/Terra/Luna."
-            />
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/gpt-5.mp4"
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
+            </div>
           </SectionCard>
 
           <SectionCard id="gpt-6" badge="Advanced Generation • 2026" title="GPT-6 Generation (6.0 – 6.3)">
@@ -394,17 +391,16 @@ export const CompleteGuide: React.FC = () => {
                 ['GPT-6 Cyber', 'Specialized for authorized cybersecurity research and vulnerability verification.'],
               ]}
             />
-            <GptDocumentaryPlayer
-              title="GPT-6 Generation (2026)"
-              subtitle="Astra, Sol, Luna & Persistent Agentic AI"
-              themeColor="#06b6d4"
-              captions={[
-                '2026: GPT-6 Astra, Sol, and Luna power persistent agentic workflows.',
-                'GPT-6.3 Astra unifies image, audio, video, and long-project reasoning.',
-                'Rosalind Research and Cyber advance science and security with human oversight.',
-              ]}
-              prompt="Create a futuristic cinematic documentary about GPT-6 (2026) connecting to a digital globe."
-            />
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/gpt-6.mp4"
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
+            </div>
           </SectionCard>
 
           <SectionCard id="other-families" badge="Specialized Branches" title="Other OpenAI AI Model Families">
@@ -595,18 +591,16 @@ export const CompleteGuide: React.FC = () => {
                 Introducing ChatGPT &ndash; OpenAI
               </a>
             </p>
-            <GptDocumentaryPlayer
-              title="The Complete Evolution of GPT (2018–2026)"
-              subtitle="Full Journey Documentary"
-              themeColor="#22d3ee"
-              captions={[
-                '2018–2020: From GPT-1 pre-training to GPT-2 and 175B-parameter GPT-3.',
-                '2022–2023: ChatGPT (GPT-3.5) launches; GPT-4 brings reasoning & vision.',
-                '2024–2025: GPT-4o unifies omni-modal AI; o-series & GPT-5 expand reasoning.',
-                '2026+: GPT-6 connects intelligence to the digital world. This is only the beginning.',
-              ]}
-              prompt="THE COMPLETE EVOLUTION OF GPT – 2018 TO 2026. Everything begins with an idea. In 2018, OpenAI introduced GPT-1... By 2026, the development of GPT technology continued..."
-            />
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/future-conclusion.mp4"
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
+            </div>
           </SectionCard>
         </div>
       </div>
