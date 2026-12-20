@@ -264,18 +264,16 @@ export const CompleteGuide: React.FC = () => {
                 ['RLHF Process', 'Model generates answers → humans rank them → reward model trains better responses.'],
               ]}
             />
-            <GptDocumentaryPlayer
-              title="GPT-3.5 & ChatGPT Launch (Nov 30, 2022)"
-              subtitle="RLHF & Conversational AI"
-              themeColor="#10b981"
-              captions={[
-                'November 30, 2022: GPT-3.5 powers the public launch of ChatGPT.',
-                'Supervised Fine-Tuning & RLHF align responses with human preferences.',
-                'Dialogue format answers follow-ups, admits mistakes, and writes code.',
-                'Conversational AI reaches millions worldwide.',
-              ]}
-              prompt="Create a cinematic historical documentary about GPT-3.5 and the launch of ChatGPT on November 30, 2022 with RLHF animations."
-            />
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/gpt-3-5.mp4"
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
+            </div>
           </SectionCard>
 
           <SectionCard id="gpt-4" badge="Advanced Generation • March 14, 2023" title="GPT-4 – Fifth Generation">
