@@ -81,6 +81,27 @@ html:not(.dark) .bg-gradient-to-r.text-white {
   color: #ffffff !important;
 }
 
+/* ChatGPT Signature Theme (#212121 + #10a37f Emerald) */
+html.dark .chatgpt-theme .glass-panel {
+  background-color: rgba(33, 33, 33, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .chatgpt-theme .bg-cosmos-800\/60,
+html.dark .chatgpt-theme .bg-cosmos-800\/70,
+html.dark .chatgpt-theme .bg-cosmos-800\/80 {
+  background-color: #2f2f2f !important;
+}
+
+html.dark .chatgpt-theme .gradient-text {
+  background-image: linear-gradient(to right, #10a37f, #19c37d, #34d399) !important;
+}
+
+html.dark .chatgpt-theme .text-cyan-300,
+html.dark .chatgpt-theme .text-cyan-400 {
+  color: #19c37d !important;
+}
+
 .gradient-text {
   @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400;
 }
