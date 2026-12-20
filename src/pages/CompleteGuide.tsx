@@ -90,6 +90,15 @@ export const CompleteGuide: React.FC = () => {
     item.label.toLowerCase().includes(search.toLowerCase())
   );
 
+  const handleVideoPlay = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    const current = e.currentTarget;
+    document.querySelectorAll('video').forEach((vid) => {
+      if (vid !== current && !vid.paused) {
+        vid.pause();
+      }
+    });
+  };
+
   return (
     <div className="chatgpt-theme max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="mb-10 text-center max-w-3xl mx-auto">
@@ -167,6 +176,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -190,6 +200,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -215,6 +226,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -241,6 +253,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -271,6 +284,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -296,6 +310,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -321,6 +336,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -344,6 +360,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -371,6 +388,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -398,6 +416,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
@@ -598,6 +617,7 @@ export const CompleteGuide: React.FC = () => {
                 playsInline
                 controls
                 preload="metadata"
+                onPlay={handleVideoPlay}
                 className="w-full h-auto max-h-[360px] object-cover block"
               />
             </div>
