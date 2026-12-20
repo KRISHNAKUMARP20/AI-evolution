@@ -291,17 +291,16 @@ export const CompleteGuide: React.FC = () => {
                 ['GPT-4 Vision', 'Analyzes photographs, diagrams, and screenshots.'],
               ]}
             />
-            <GptDocumentaryPlayer
-              title="GPT-4 Documentary (2023)"
-              subtitle="Multimodal Vision & Deep Reasoning"
-              themeColor="#22d3ee"
-              captions={[
-                'March 14, 2023: GPT-4 elevates reasoning, coding, and reliability.',
-                'GPT-4 32K & Turbo expand context windows for large documents.',
-                'GPT-4 Vision unlocks photograph, diagram, and screenshot analysis.',
-              ]}
-              prompt="Create a futuristic documentary about GPT-4 (2023) showing mathematical reasoning, coding, and image understanding."
-            />
+            <div className="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-cosmos-950">
+              <video
+                src="/videos/gpt-4.mp4"
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                className="w-full h-auto max-h-[360px] object-cover block"
+              />
+            </div>
           </SectionCard>
 
           <SectionCard id="gpt-4o" badge="Omni Generation • 2024–2025" title="GPT-4o & GPT-4.x Family">
