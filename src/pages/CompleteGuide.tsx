@@ -1,6 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { BookOpen, Sparkles, Cpu, Layers, Code2, Image, Mic, Video, Rocket, Search } from 'lucide-react';
+import { BookOpen, Sparkles, Cpu, Layers, Code2, Image, Mic, Video, Rocket, Search, ArrowLeft } from 'lucide-react';
 import { GptDocumentaryPlayer } from '../components/animations/GptDocumentaryPlayer';
 
 const toc = [
@@ -31,18 +32,17 @@ const SectionCard: React.FC<{ id: string; badge?: string; title: string; childre
 }) => (
   <motion.section
     id={id}
-    initial={{ opacity: 0, y: 18 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-60px' }}
-    transition={{ duration: 0.4 }}
-    className="glass-panel rounded-3xl p-6 sm:p-8 scroll-mt-24"
+    initial={{ opacity: 0, y: 12 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.35 }}
+    className="glass-panel rounded-3xl p-5 sm:p-8 scroll-mt-24"
   >
     {badge && (
       <span className="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono mb-3">
         {badge}
       </span>
     )}
-    <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-4 gradient-text">{title}</h2>
+    <h2 className="text-xl sm:text-3xl font-extrabold text-white mb-4 leading-snug gradient-text">{title}</h2>
     <div className="space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base">{children}</div>
   </motion.section>
 );
@@ -65,15 +65,15 @@ const SubGrid: React.FC<{ items: [string, string][] }> = ({ items }) => {
                 : 'bg-cosmos-800/60 border-white/5 hover:border-cyan-400/30'
             }`}
           >
-            <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="font-bold text-cyan-300 text-sm">{name}</span>
-              <span className="text-[10px] font-mono text-slate-400">
-                {isOpen ? 'Hide' : 'Tap for purpose'}
+            <div className="flex items-start justify-between gap-2 mb-1.5">
+              <span className="font-bold text-cyan-300 text-sm sm:text-base leading-snug">{name}</span>
+              <span className="text-[11px] font-mono text-slate-400 shrink-0 pt-0.5">
+                {isOpen ? 'Hide' : 'Purpose'}
               </span>
             </div>
-            <div className="text-xs text-slate-300 leading-relaxed">{desc}</div>
+            <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">{desc}</div>
             {isOpen && (
-              <div className="mt-2.5 pt-2.5 border-t border-white/10 text-[11px] text-emerald-300">
+              <div className="mt-2.5 pt-2.5 border-t border-white/10 text-xs text-emerald-300 leading-relaxed">
                 <strong>Purpose &amp; Use Case:</strong> {desc}
               </div>
             )}
@@ -100,16 +100,23 @@ export const CompleteGuide: React.FC = () => {
   };
 
   return (
-    <div className="chatgpt-theme max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="mb-10 text-center max-w-3xl mx-auto">
+    <div className="chatgpt-theme max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <Link
+        to="/top-ai"
+        className="inline-flex items-center gap-2 text-cyan-300 hover:underline mb-6 text-sm"
+      >
+        <ArrowLeft className="w-4 h-4" /> Back to Top 5 AI
+      </Link>
+
+      <div className="mb-8 sm:mb-10 text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold mb-4">
           <BookOpen className="w-3.5 h-3.5" />
           THE COMPLETE JOURNEY (2018–2026)
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-white mb-3">
+        <h1 className="text-3xl sm:text-5xl font-black text-white mb-3 leading-tight">
           ChatGPT <span className="gradient-text">Evolution</span>
         </h1>
-        <p className="text-slate-400 mb-6">
+        <p className="text-slate-400 text-sm sm:text-base mb-6">
           From GPT-1 in 2018 to GPT-6 in 2026 — every generation, subdivision, reasoning model, and specialized AI family explained clearly.
         </p>
         <div className="relative max-w-md mx-auto">
@@ -125,7 +132,7 @@ export const CompleteGuide: React.FC = () => {
       </div>
 
       {/* Mobile Quick Chapter Bar */}
-      <div className="lg:hidden mb-6 overflow-x-auto pb-2 flex gap-2">
+      <div className="lg:hidden -mx-4 px-4 mb-6 overflow-x-auto pb-2 flex gap-2">
         {filteredToc.map((item) => (
           <a
             key={item.id}
@@ -137,7 +144,7 @@ export const CompleteGuide: React.FC = () => {
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-4 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8 items-start">
         <aside className="hidden lg:block lg:col-span-1 sticky top-24 glass-panel rounded-2xl p-4 max-h-[80vh] overflow-y-auto">
           <div className="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-3 px-2">
             Evolution Chapters
@@ -155,7 +162,7 @@ export const CompleteGuide: React.FC = () => {
           </nav>
         </aside>
 
-        <div className="lg:col-span-3 space-y-8">
+        <div className="lg:col-span-3 min-w-0 space-y-6 sm:space-y-8">
           <SectionCard id="intro" badge="Overview" title="Introduction to ChatGPT">
             <p>
               ChatGPT is an artificial intelligence conversational assistant developed by OpenAI, built on{' '}
@@ -506,7 +513,7 @@ export const CompleteGuide: React.FC = () => {
 
           <SectionCard id="limitations" badge="Responsible Use" title="Limitations of ChatGPT">
             <p>Although ChatGPT is powerful, it has important limitations:</p>
-            <ul className="grid sm:grid-cols-2 gap-2 list-disc list-inside text-slate-300 text-xs sm:text-sm">
+            <ul className="grid sm:grid-cols-2 gap-2 list-disc list-inside text-slate-300 text-sm">
               <li>It can generate plausible-sounding but incorrect answers (hallucinations).</li>
               <li>Sensitive to prompt phrasing—small rewordings can change the answer.</li>
               <li>Can be overly verbose or overuse certain phrases.</li>
@@ -537,11 +544,11 @@ export const CompleteGuide: React.FC = () => {
                   href={`#${targetId}`}
                   className="block p-3.5 rounded-2xl bg-cosmos-800/70 border border-white/10 active:scale-[0.99] transition"
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-bold text-cyan-300 underline">{gen}</span>
-                    <span className="text-xs font-mono text-slate-400">{yr} • {scale}</span>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-bold text-sm text-cyan-300 underline">{gen}</span>
+                    <span className="text-xs font-mono text-slate-400 shrink-0">{yr} • {scale}</span>
                   </div>
-                  <div className="text-xs text-slate-300">{brk}</div>
+                  <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">{brk}</div>
                 </a>
               ))}
             </div>
