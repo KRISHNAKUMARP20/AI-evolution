@@ -8,6 +8,7 @@ import { Home } from './pages/Home';
 import { Login } from './pages/Login';
 import { Top5AI } from './pages/Top5AI';
 import { CompleteGuide } from './pages/CompleteGuide';
+import { ClaudeEvolution } from './pages/ClaudeEvolution';
 import { GPTTimeline } from './pages/GPTTimeline';
 import { ModelExplorer } from './pages/ModelExplorer';
 import { ModelDetailsPage } from './pages/ModelDetailsPage';
@@ -38,6 +39,14 @@ export function App() {
                 element={
                   <ProtectedRoute>
                     <CompleteGuide />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/claude"
+                element={
+                  <ProtectedRoute>
+                    <ClaudeEvolution />
                   </ProtectedRoute>
                 }
               />

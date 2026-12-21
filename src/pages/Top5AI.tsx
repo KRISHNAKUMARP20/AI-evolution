@@ -16,9 +16,10 @@ const top5AIs = [
   {
     name: 'Claude',
     maker: 'Anthropic',
-    desc: 'Constitutional AI & long-context reasoning assistant.',
+    desc: 'Constitutional AI & long-context reasoning assistant (Claude 1 to Claude 4.6).',
     icon: Brain,
-    active: false,
+    active: true,
+    to: '/claude',
     gradient: 'from-amber-500 to-orange-600',
   },
   {
