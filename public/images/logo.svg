@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1026" />
+      <stop offset="100%" stop-color="#050816" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="42" y1="38" x2="86" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="55%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="4" />
+
+  <!-- Ascending Evolution Orbital Arcs -->
+  <ellipse cx="64" cy="64" rx="40" ry="22" transform="rotate(-32 64 64)" stroke="url(#ringGrad)" stroke-width="3.5" stroke-opacity="0.85" />
+  <ellipse cx="64" cy="64" rx="40" ry="22" transform="rotate(32 64 64)" stroke="url(#ringGrad)" stroke-width="3.5" stroke-opacity="0.65" />
+
+  <!-- Neural Nodes -->
+  <circle cx="30" cy="44" r="4.5" fill="#22d3ee" />
+  <circle cx="98" cy="44" r="4.5" fill="#a855f7" />
+  <circle cx="30" cy="84" r="4.5" fill="#a855f7" />
+  <circle cx="98" cy="84" r="4.5" fill="#10b981" />
+
+  <!-- Central AI Spark -->
+  <path
+    d="M64 34 L70.5 57.5 L94 64 L70.5 70.5 L64 94 L57.5 70.5 L34 64 L57.5 57.5 Z"
+    fill="url(#sparkGrad)"
+  />
+  <circle cx="64" cy="64" r="5" fill="#ffffff" />
+</svg>

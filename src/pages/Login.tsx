@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Lock, Mail, Sparkles, ArrowRight } from 'lucide-react';
+import { Lock, Mail, ArrowRight } from 'lucide-react';
+import { BrandLogo } from '../components/common/BrandLogo';
 import { useAuth } from '../context/AuthContext';
 
 export const Login: React.FC = () => {
@@ -49,9 +50,7 @@ export const Login: React.FC = () => {
         className="w-full max-w-md glass-panel rounded-3xl p-8"
       >
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center">
-            <Sparkles className="w-5 h-5 text-white" />
-          </div>
+          <BrandLogo className="w-10 h-10" />
           <div>
             <h1 className="text-2xl font-black text-white">
               {isSignUp ? 'Create Account' : 'Sign In to AI EVOLUTION'}

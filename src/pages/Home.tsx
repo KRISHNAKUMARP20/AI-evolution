@@ -20,6 +20,7 @@ import {
   GraduationCap,
 } from 'lucide-react';
 import { NeuralNetwork3D } from '../components/architecture/NeuralNetwork3D';
+import { BrandLogo } from '../components/common/BrandLogo';
 import { useAuth } from '../context/AuthContext';
 
 const basicUses = [
@@ -114,11 +115,7 @@ export const Home: React.FC = () => {
             transition={{ duration: 0.7 }}
           >
             <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl glass-panel mb-6">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-purple-500 to-emerald-400 p-[2px]">
-                <div className="w-full h-full bg-cosmos-950 rounded-[10px] flex items-center justify-center">
-                  <Sparkles className="w-5 h-5 text-cyan-400" />
-                </div>
-              </div>
+              <BrandLogo className="w-9 h-9" />
               <div>
                 <div className="text-sm font-black tracking-wide gradient-text">AI EVOLUTION</div>
                 <div className="text-[11px] text-slate-400">Interactive AI Study &amp; Learning Hub</div>

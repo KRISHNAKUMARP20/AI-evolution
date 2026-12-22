@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Sparkles, LogIn, LogOut, Moon, Sun, Monitor } from 'lucide-react';
+import { LogIn, LogOut, Moon, Sun, Monitor, Sparkles } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -22,11 +23,7 @@ export const Navbar: React.FC = () => {
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-cosmos-950/80 border-b border-white/10">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         <Link to="/" className="flex items-center gap-2 group shrink-0">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-purple-500 to-emerald-400 p-[2px]">
-            <div className="w-full h-full bg-cosmos-950 rounded-[10px] flex items-center justify-center">
-              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400 group-hover:rotate-12 transition-transform" />
-            </div>
-          </div>
+          <BrandLogo className="w-8 h-8 sm:w-9 sm:h-9 group-hover:scale-105 transition-transform" />
           <span className="font-extrabold tracking-tight text-sm sm:text-lg gradient-text whitespace-nowrap">
             AI EVOLUTION
           </span>
