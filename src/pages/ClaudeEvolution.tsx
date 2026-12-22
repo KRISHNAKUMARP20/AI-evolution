@@ -98,7 +98,7 @@ const matrixRows: [string, string, string, string, string][] = [
   ['mythos', 'Mythos Preview', '2026', 'Glasswing', 'Restricted defensive cybersecurity'],
   ['fable', 'Fable / Mythos 5.x', '2026', '5 / 5.1 / 5.2', 'Top-tier reasoning & extra safety'],
   ['claude-5-5', 'Claude 5.5', '2026', 'Haiku / Sonnet / Opus', 'Standard tier family (speed to depth)'],
-  ['claude-5-6', 'Claude 5.6', '2026', 'Haiku / Sonnet / Opus', 'Latest fast, balanced & deep tiers'],
+  ['claude-5-6', 'Claude 5.6', '2026', 'Sonnet / Opus', 'Upgraded everyday & peak standard tiers'],
 ];
 
 export const ClaudeEvolution: React.FC = () => {
@@ -348,17 +348,47 @@ export const ClaudeEvolution: React.FC = () => {
             />
           </SectionCard>
 
-          <SectionCard id="claude-5-6" badge="Step 13 • Latest 2026" title="Claude 5.6 Generation">
+          <SectionCard id="claude-5-6" badge="Step 13 • Latest 2026" title="Claude 5.6 Generation (Opus 5.6 &amp; Sonnet 5.6)">
             <p>
-              The newest standard model lineup refining speed, everyday balance, and peak reasoning quality across all three tiers:
+              The newest standard model release focuses on <strong className="text-white">Opus 5.6</strong> and{' '}
+              <strong className="text-white">Sonnet 5.6</strong>—delivering major capability jumps at the same prices as 5.5.
             </p>
-            <SubGrid
-              items={[
-                ['Claude Haiku 5.6 (claude-haiku-5-6)', 'Latest fast, low-cost tier with stronger instruction following, faster lightweight coding, improved summarization, structured data extraction, and reliable high-volume agent routing.'],
-                ['Claude Sonnet 5.6 (claude-sonnet-5-6)', 'Newer balanced everyday model offering the latest version of the Sonnet tier for writing, coding, and analysis.'],
-                ['Claude Opus 5.6 (claude-opus-5-6)', 'Most capable standard-tier model for complex coding projects, deep analysis, and long multi-step tasks where quality matters most.'],
-              ]}
-            />
+            <div className="space-y-4">
+              <div className="p-5 rounded-2xl bg-cosmos-800/60 border border-amber-400/20">
+                <h3 className="text-base sm:text-lg font-extrabold text-amber-300 mb-2">
+                  Claude Opus 5.6 (claude-opus-5-6) &ndash; Most Capable
+                </h3>
+                <ul className="space-y-2 list-disc list-inside text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <li>Big step up from Opus 5.5 at the same price; reads sources more deeply and does more to check its own work.</li>
+                  <li>Improved vision and spatial skills—better at building simulations, front-end web work, reading dense charts and documents, and making 3D models.</li>
+                  <li>Can create images and videos, but only by writing software (it is not a native image or video model).</li>
+                  <li>In tests, built a working virtual Linux computer in a browser tab within 10 minutes in 3 of 5 tries (Opus 5.5 did not finish), and solved a jigsaw puzzle via computer use in all 5 runs.</li>
+                  <li>For security researchers in the Cyber Verification Program, matched or beat Mythos 5.2 at finding software vulnerabilities.</li>
+                </ul>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-cosmos-800/60 border border-amber-400/20">
+                <h3 className="text-base sm:text-lg font-extrabold text-amber-300 mb-2">
+                  Claude Sonnet 5.6 (claude-sonnet-5-6) &ndash; Everyday Model
+                </h3>
+                <ul className="space-y-2 list-disc list-inside text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <li>Much smarter than Sonnet 5.5 at the same per-token price, more dependable on high-volume work, and gives clearer answers.</li>
+                  <li>Default model for Free plan users on <strong>claude.ai</strong>.</li>
+                  <li>In a 540-page document audit, found <strong>94%</strong> of planted errors (vs. <strong>65%</strong> for Sonnet 5.5) and got all <strong>1,048</strong> slide edits right (vs. 44 missed by Sonnet 5.5).</li>
+                </ul>
+              </div>
+            </div>
+            <p className="text-xs text-slate-400">
+              Source:{' '}
+              <a
+                href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-amber-300 hover:underline"
+              >
+                Anthropic &ndash; Claude Opus 5.6 and Sonnet 5.6 <ExternalLink className="w-3 h-3" />
+              </a>
+            </p>
           </SectionCard>
 
           <SectionCard id="where-used" badge="Ecosystem" title="Where Claude Models Can Be Used">
@@ -446,7 +476,7 @@ export const ClaudeEvolution: React.FC = () => {
               <h3 className="text-base sm:text-lg font-bold text-white mb-3">Speed, Capability &amp; Cost Comparison</h3>
               <div className="sm:hidden space-y-2.5 mb-4">
                 {[
-                  ['Haiku 5.5 / 5.6', 'Fastest', 'Good', 'Lowest', 'Quick, simple, high-volume tasks'],
+                  ['Haiku 5.5', 'Fastest', 'Good', 'Lowest', 'Quick, simple, high-volume tasks'],
                   ['Sonnet 5.5 / 5.6', 'Fast', 'Strong', 'Medium', 'Everyday writing, coding, analysis'],
                   ['Opus 5.6', 'Slower', 'Very high', 'Higher', 'Hard, complex, long tasks'],
                   ['Fable / Mythos', 'Varies', 'Highest', 'Highest', 'Most demanding work'],
@@ -475,7 +505,7 @@ export const ClaudeEvolution: React.FC = () => {
                   </thead>
                   <tbody className="divide-y divide-white/5">
                     {[
-                      ['Haiku 5.5 / 5.6', 'Fastest', 'Good', 'Lowest', 'Quick, simple, high-volume tasks'],
+                      ['Haiku 5.5', 'Fastest', 'Good', 'Lowest', 'Quick, simple, high-volume tasks'],
                       ['Sonnet 5.5 / 5.6', 'Fast', 'Strong', 'Medium', 'Everyday writing, coding, analysis'],
                       ['Opus 5.6', 'Slower', 'Very high', 'Higher', 'Hard, complex, long tasks'],
                       ['Fable / Mythos', 'Varies', 'Highest', 'Highest', 'Most demanding work'],
