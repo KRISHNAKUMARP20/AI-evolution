@@ -6,7 +6,8 @@ import { Brain, ArrowLeft, Search, Rocket, ExternalLink } from 'lucide-react';
 const toc = [
   { id: 'intro', label: 'Introduction' },
   { id: 'key-concepts', label: 'Key Concepts' },
-  { id: 'early-claude', label: 'Claude 1 & 2 (2023)' },
+  { id: 'claude-1', label: 'Claude 1 (2023)' },
+  { id: 'claude-2', label: 'Claude 2 (2023)' },
   { id: 'claude-3', label: 'Claude 3 (2024)' },
   { id: 'claude-3-5', label: 'Claude 3.5 (2024)' },
   { id: 'claude-3-7', label: 'Claude 3.7 & Code (2025)' },
@@ -14,14 +15,13 @@ const toc = [
   { id: 'claude-4-5', label: 'Claude 4.5 (2025)' },
   { id: 'claude-4-6', label: 'Claude 4.6 (2026)' },
   { id: 'claude-4-7-8', label: 'Opus 4.7 & 4.8 (2026)' },
-  { id: 'mythos', label: 'Mythos & Glasswing' },
-  { id: 'fable', label: 'Claude Fable (2026)' },
+  { id: 'mythos', label: 'Mythos Preview (2026)' },
+  { id: 'fable', label: 'Fable & Mythos 5.x (2026)' },
   { id: 'claude-5-5', label: 'Claude 5.5 (2026)' },
-  { id: 'models-explained', label: 'Models Explained' },
-  { id: 'comparison-table', label: 'Comparison Table' },
+  { id: 'claude-5-6', label: 'Claude 5.6 (2026)' },
   { id: 'where-used', label: 'Where Claude Is Used' },
   { id: 'safety-limitations', label: 'Training, Safety & Limits' },
-  { id: 'overview', label: 'Overall Evolution' },
+  { id: 'comparison-table', label: 'Claude 1 to 5.6 Matrix' },
   { id: 'future', label: 'Future & References' },
 ];
 
@@ -85,6 +85,22 @@ const SubGrid: React.FC<{ items: [string, string][] }> = ({ items }) => {
   );
 };
 
+const matrixRows: [string, string, string, string, string][] = [
+  ['claude-1', 'Claude 1', '2023', 'Instant / 1.0–1.3', 'First conversational AI & fast Instant tier'],
+  ['claude-2', 'Claude 2', '2023', '2 / 2.1 (200K ctx)', 'Public chatbot, coding & 200K context'],
+  ['claude-3', 'Claude 3', '2024', 'Haiku / Sonnet / Opus', 'Multimodal vision & 3-tier family'],
+  ['claude-3-5', 'Claude 3.5', '2024', 'Sonnet / Haiku', 'Artifacts & experimental Computer Use'],
+  ['claude-3-7', 'Claude 3.7', '2025', 'Sonnet + Code', 'First hybrid reasoning & Claude Code'],
+  ['claude-4', 'Claude 4', '2025', 'Opus / Sonnet / 4.1', 'Multi-file coding & agent workflows'],
+  ['claude-4-5', 'Claude 4.5', '2025', 'Sonnet / Haiku / Opus', 'Advanced engineering & computer use'],
+  ['claude-4-6', 'Claude 4.6', '2026', 'Opus / Sonnet', '1M-token context beta & agent planning'],
+  ['claude-4-7-8', 'Opus 4.7–4.8', '2026', 'Opus', 'Long-context knowledge & coding work'],
+  ['mythos', 'Mythos Preview', '2026', 'Glasswing', 'Restricted defensive cybersecurity'],
+  ['fable', 'Fable / Mythos 5.x', '2026', '5 / 5.1 / 5.2', 'Top-tier reasoning & extra safety'],
+  ['claude-5-5', 'Claude 5.5', '2026', 'Haiku / Sonnet / Opus', 'Standard tier family (speed to depth)'],
+  ['claude-5-6', 'Claude 5.6', '2026', 'Haiku / Sonnet / Opus', 'Latest fast, balanced & deep tiers'],
+];
+
 export const ClaudeEvolution: React.FC = () => {
   const [search, setSearch] = useState('');
   const filteredToc = toc.filter((item) =>
@@ -109,7 +125,7 @@ export const ClaudeEvolution: React.FC = () => {
           Claude AI <span className="text-amber-300">Evolution</span>
         </h1>
         <p className="text-slate-400 text-sm sm:text-base mb-6">
-          From Claude 1 in 2023 to Claude 5.5 in 2026 — every generation, Artifacts, Computer Use, Claude Code, Mythos, and Fable explained clearly.
+          Step-by-step from Claude 1 in 2023 to Claude 5.6 in 2026 — every generation, tier, Artifacts, Computer Use, Claude Code, Mythos, and Fable explained clearly.
         </p>
         <div className="relative max-w-md mx-auto">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -117,7 +133,7 @@ export const ClaudeEvolution: React.FC = () => {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search Claude chapters (e.g. 3.5, Opus, Mythos)..."
+            placeholder="Search Claude chapters (e.g. 3.5, Opus, 5.6)..."
             className="w-full pl-10 pr-4 py-2.5 rounded-xl glass-panel text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
           />
         </div>
@@ -157,24 +173,25 @@ export const ClaudeEvolution: React.FC = () => {
         <div className="lg:col-span-3 min-w-0 space-y-6 sm:space-y-8">
           <SectionCard id="intro" badge="Anthropic • Founded 2021" title="Introduction: The Birth of Claude AI">
             <p>
-              Claude is a family of artificial intelligence models developed by <strong className="text-white">Anthropic</strong>,
-              an AI safety and research company founded in 2021. Introduced in 2023 to create helpful, reliable, and safe AI
+              Claude is a family of large language models (LLMs) developed by <strong className="text-white">Anthropic</strong>,
+              an AI safety and research company founded in 2021. Introduced in 2023 to create helpful, honest, and harmless AI
               assistants, Claude evolved from natural-language Q&amp;A and summarization into multimodal understanding,
               complex coding, extended reasoning, tool use, and autonomous AI agents.
             </p>
+            <p>
+              Rather than releasing a single model, Anthropic organizes Claude into tiers so users can pick the best balance
+              of speed, cost, and intelligence for every task.
+            </p>
           </SectionCard>
 
-          <SectionCard id="key-concepts" badge="Foundations" title="Key Concepts">
-            <p className="mb-2">
-              Understanding these six concepts helps clarify how Claude models work and differ from one another:
-            </p>
+          <SectionCard id="key-concepts" badge="Foundations" title="Key Concepts &amp; Tier Structure">
             <SubGrid
               items={[
                 ['Token', 'The small piece of text (a word or part of a word) that a model reads and writes. Usage and limits are measured in tokens.'],
                 ['Context window', 'How much text the model can keep in mind at once. Claude 2.1 introduced a 200K token window, and later models kept long context as a focus.'],
                 ['Multimodal', 'Able to understand more than text. Claude can read images, screenshots, charts, and PDFs.'],
-                ['Reasoning', 'The ability to think step by step before answering—helping with math, logic, and complex coding.'],
-                ['Tool use', 'The ability to call tools such as web search, code execution, and file creation.'],
+                ['Reasoning', 'Thinking step by step before answering—helping with math, logic, and complex coding.'],
+                ['Tool use', 'Calling external tools such as web search, code execution, and file creation.'],
                 ['Agent', 'A model that plans and completes multi-step tasks on its own using tools.'],
               ]}
             />
@@ -183,21 +200,37 @@ export const ClaudeEvolution: React.FC = () => {
             </div>
           </SectionCard>
 
-          <SectionCard id="early-claude" badge="2023" title="The Early Claude Models (Claude 1 &amp; Claude 2)">
+          <SectionCard id="claude-1" badge="Step 1 • March 2023" title="Claude 1 – First Generation">
+            <p>
+              Claude 1 marked the beginning of Anthropic&apos;s conversational AI journey, designed to understand natural-language
+              instructions, answer questions, write content, and assist with basic programming.
+            </p>
             <SubGrid
               items={[
                 ['Claude 1.0', 'Marked Anthropic’s conversational AI debut for Q&A, writing, summarization, and basic coding.'],
-                ['Claude Instant', 'Faster, more affordable model for quick Q&A, customer support, and short-form writing.'],
-                ['Claude 1.1, 1.2 & 1.3', 'Incremental refinements improving conversational accuracy, instruction following, and text generation.'],
-                ['Claude 2 (July 2023)', 'Major upgrade in coding, mathematical reasoning, detailed writing, and public chatbot access.'],
-                ['Claude 2.1 (Nov 2023)', 'Introduced an ~200,000-token context window, better long-document analysis, and reduced hallucinations.'],
+                ['Claude Instant', 'Faster, more affordable option for quick Q&A, customer support, and short-form writing.'],
+                ['Claude 1.1', 'Incremental update improving conversational accuracy and instruction following.'],
+                ['Claude 1.2 & 1.3', 'Refinements building on the original architecture for general text-based tasks.'],
               ]}
             />
           </SectionCard>
 
-          <SectionCard id="claude-3" badge="March 2024" title="The Multimodal Revolution – Claude 3">
+          <SectionCard id="claude-2" badge="Step 2 • July – Nov 2023" title="Claude 2 – Public Chatbot &amp; 200K Context">
             <p>
-              In March 2024, Anthropic introduced three model tiers under one multimodal family supporting both text and images:
+              Claude 2 brought stronger coding, mathematical reasoning, public chatbot access, and long-document processing
+              to everyday research and professional writing.
+            </p>
+            <SubGrid
+              items={[
+                ['Claude 2 (July 2023)', 'Major upgrade in coding, mathematical reasoning, detailed writing, and public chatbot access.'],
+                ['Claude 2.1 (Nov 2023)', 'Introduced an ~200,000-token context window, better long-document analysis, and fewer hallucinations.'],
+              ]}
+            />
+          </SectionCard>
+
+          <SectionCard id="claude-3" badge="Step 3 • March 2024" title="Claude 3 – The Multimodal Revolution">
+            <p>
+              In March 2024, Anthropic introduced three multimodal tiers under one family supporting both text and images:
             </p>
             <SubGrid
               items={[
@@ -208,7 +241,10 @@ export const ClaudeEvolution: React.FC = () => {
             />
           </SectionCard>
 
-          <SectionCard id="claude-3-5" badge="June – October 2024" title="Claude 3.5 Generation">
+          <SectionCard id="claude-3-5" badge="Step 4 • June – Oct 2024" title="Claude 3.5 – Artifacts &amp; Computer Use">
+            <p>
+              Claude 3.5 shifted AI from text answers toward interactive workspaces and software control.
+            </p>
             <SubGrid
               items={[
                 ['Claude 3.5 Sonnet (June 2024)', 'Outperformed Claude 3 Opus at higher speed; introduced Artifacts workspace for live websites, React, and diagrams.'],
@@ -218,16 +254,22 @@ export const ClaudeEvolution: React.FC = () => {
             />
           </SectionCard>
 
-          <SectionCard id="claude-3-7" badge="February 2025" title="Reasoning &amp; Agentic Coding – Claude 3.7">
+          <SectionCard id="claude-3-7" badge="Step 5 • February 2025" title="Claude 3.7 – Hybrid Reasoning &amp; Claude Code">
+            <p>
+              Anthropic&apos;s first hybrid reasoning model let users choose between fast answers and extended step-by-step thinking.
+            </p>
             <SubGrid
               items={[
-                ['Claude 3.7 Sonnet (Hybrid Reasoning)', 'First hybrid reasoning model: choose Standard mode for fast answers or Extended Thinking mode for step-by-step math and coding.'],
+                ['Claude 3.7 Sonnet (Hybrid Reasoning)', 'Standard mode for quick answers; Extended Thinking mode for step-by-step math, science, and complex coding.'],
                 ['Claude Code', 'Terminal coding agent that reads repositories, edits files, runs tests, and debugs real software projects.'],
               ]}
             />
           </SectionCard>
 
-          <SectionCard id="claude-4" badge="May – August 2025" title="Claude 4 Generation">
+          <SectionCard id="claude-4" badge="Step 6 • May – Aug 2025" title="Claude 4 – Agentic Coding &amp; Planning">
+            <p>
+              In May 2025, Claude 4 focused on advanced coding, reasoning, tool usage, and long-running agent tasks.
+            </p>
             <SubGrid
               items={[
                 ['Claude Opus 4', 'Built for multi-file code development, advanced debugging, and long-running agent workflows.'],
@@ -237,7 +279,10 @@ export const ClaudeEvolution: React.FC = () => {
             />
           </SectionCard>
 
-          <SectionCard id="claude-4-5" badge="Sep – Nov 2025" title="Claude 4.5 Generation">
+          <SectionCard id="claude-4-5" badge="Step 7 • Sep – Nov 2025" title="Claude 4.5 – Full Professional Workflows">
+            <p>
+              Claude 4.5 refined agentic intelligence, computer interaction, document creation, and token efficiency.
+            </p>
             <SubGrid
               items={[
                 ['Claude Sonnet 4.5 (Sep 2025)', 'Developed for complex software engineering, AI agents, computer use, and tool coordination.'],
@@ -247,7 +292,7 @@ export const ClaudeEvolution: React.FC = () => {
             />
           </SectionCard>
 
-          <SectionCard id="claude-4-6" badge="February 2026" title="Claude 4.6 Generation">
+          <SectionCard id="claude-4-6" badge="Step 8 • February 2026" title="Claude 4.6 – 1M Context &amp; Planning">
             <SubGrid
               items={[
                 ['Claude Opus 4.6 (Feb 5, 2026)', 'Advanced software development, code review, financial analysis, and 1M-token context window (beta).'],
@@ -256,7 +301,7 @@ export const ClaudeEvolution: React.FC = () => {
             />
           </SectionCard>
 
-          <SectionCard id="claude-4-7-8" badge="2026" title="Claude Opus 4.7 &amp; 4.8">
+          <SectionCard id="claude-4-7-8" badge="Step 9 • 2026" title="Claude Opus 4.7 &amp; 4.8">
             <SubGrid
               items={[
                 ['Claude Opus 4.7', 'Focused on complex reasoning, software engineering, computer use, and long-context knowledge work.'],
@@ -265,7 +310,10 @@ export const ClaudeEvolution: React.FC = () => {
             />
           </SectionCard>
 
-          <SectionCard id="mythos" badge="Frontier Research • 2026" title="Claude Mythos Preview &amp; Project Glasswing">
+          <SectionCard id="mythos" badge="Step 10 • Frontier Research • 2026" title="Claude Mythos Preview &amp; Project Glasswing">
+            <p>
+              The Mythos tier sits above Opus as Anthropic&apos;s most powerful class of model. Mythos Preview is not public and is used only by trusted organizations for defensive cybersecurity.
+            </p>
             <SubGrid
               items={[
                 ['Claude Mythos Preview', 'Frontier research model for deep code analysis, identifying software vulnerabilities, and defensive security research.'],
@@ -274,175 +322,43 @@ export const ClaudeEvolution: React.FC = () => {
             />
           </SectionCard>
 
-          <SectionCard id="fable" badge="2026" title="Claude Fable Generation (5, 5.1, 5.2)">
+          <SectionCard id="fable" badge="Step 11 • 2026" title="Claude Fable &amp; Mythos 5.x Generation">
             <SubGrid
               items={[
-                ['Claude Fable 5', 'Advanced model tier for demanding reasoning, detailed research, and long-running agent tasks.'],
-                ['Claude Fable 5.1 & 5.2', 'Expanded multi-step task planning, tool usage, and long-horizon complex knowledge work.'],
+                ['Claude Fable 5 / 5.1', 'Advanced model tier for demanding reasoning, detailed research, and long-running agent tasks.'],
+                ['Claude Fable 5.2 (claude-fable-5-2)', 'Top-tier model sharing the Mythos 5.2 base with extra safety measures for biology and cybersecurity.'],
+                ['Claude Mythos 5.2', 'Current Mythos-generation model positioned above Opus for the most demanding work.'],
               ]}
             />
+            <div className="mt-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-xs sm:text-sm text-amber-200 leading-relaxed">
+              <strong>Release &amp; Access Timeline:</strong> Fable 5 and Mythos 5 were first released on{' '}
+              <strong>June 9, 2026</strong>. Access was suspended on <strong>June 12, 2026</strong> to comply with
+              U.S. Department of Commerce export controls. The controls were lifted on <strong>June 30</strong>, and
+              access was restored on <strong>July 1, 2026</strong>.
+            </div>
           </SectionCard>
 
-          <SectionCard id="claude-5-5" badge="2026" title="Claude 5.5 Generation">
+          <SectionCard id="claude-5-5" badge="Step 12 • 2026" title="Claude 5.5 Generation">
             <SubGrid
               items={[
+                ['Claude Haiku 5.5 (claude-haiku-5-5)', 'Fastest and lightest model for quick answers, classification, summaries, and instant low-cost replies.'],
+                ['Claude Sonnet 5.5 (claude-sonnet-5-5)', 'Balanced everyday model for writing, coding, data analysis, research, and enterprise workflows.'],
                 ['Claude Opus 5.5', 'Designed for long-running software development, complex research, and knowledge-work automation.'],
-                ['Claude Sonnet 5.5', 'Balanced intelligence and speed for everyday coding, bug fixing, data analysis, and enterprise workflows.'],
-                ['Claude Haiku 5.5', 'Fast, high-volume AI for Q&A, information extraction, classification, and automated routing.'],
               ]}
             />
           </SectionCard>
 
-          <SectionCard id="models-explained" badge="Tier Guide • Current Lineup" title="Claude Models Explained">
-            <div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">How the Models Are Organized</h3>
-              <p>
-                Claude models come in tiers. Smaller models are faster and cheaper, and larger ones are more capable
-                but slower and costlier. Anthropic offers several so people can pick the right balance of speed, cost,
-                and ability for the job.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Current Models</h3>
-              <SubGrid
-                items={[
-                  [
-                    'Claude Haiku 5.5 (claude-haiku-5-5)',
-                    'The fastest and lightest model. Best for quick, simple tasks such as short answers, classification, summaries, and apps that need instant replies at low cost.',
-                  ],
-                  [
-                    'Claude Sonnet 5.5 (claude-sonnet-5-5)',
-                    'The balanced everyday model. Smart and efficient, handling writing, coding, analysis, and research well without being slow or expensive.',
-                  ],
-                  [
-                    'Claude Sonnet 5.6 (claude-sonnet-5-6)',
-                    'The newer Sonnet. Has the same balanced role as Sonnet 5.5 and is the latest version of the everyday tier.',
-                  ],
-                  [
-                    'Claude Opus 5.6 (claude-opus-5-6)',
-                    'The most capable model of the standard tiers. Best for hard problems such as complex coding, deep analysis, and long multi-step tasks, where quality matters more than speed.',
-                  ],
-                  [
-                    'Claude Fable 5.2 (claude-fable-5-2)',
-                    'A top-tier model from the Mythos generation. Shares the same underlying model as Mythos 5.2, but adds extra safety measures for biology and cybersecurity.',
-                  ],
-                ]}
-              />
-            </div>
-
-            <div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">The Mythos Tier</h3>
-              <p className="mb-3">
-                The Mythos tier sits above Opus and is Anthropic&apos;s most powerful class of model.
-              </p>
-              <SubGrid
-                items={[
-                  [
-                    'Claude Mythos 5.2',
-                    'The current Mythos-generation model, sharing its underlying model with Fable 5.2.',
-                  ],
-                  [
-                    'Claude Mythos Preview',
-                    'The first Mythos-class model. Not public and used only by a small number of trusted organizations through Project Glasswing.',
-                  ],
-                ]}
-              />
-              <div className="mt-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-xs sm:text-sm text-amber-200 leading-relaxed">
-                <strong>Release &amp; Access Timeline:</strong> Fable 5 and Mythos 5 were first released on{' '}
-                <strong>June 9, 2026</strong>. Access was suspended on <strong>June 12, 2026</strong> to comply with
-                U.S. Department of Commerce export controls. The controls were lifted on <strong>June 30</strong>, and
-                access was restored on <strong>July 1, 2026</strong>.
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Earlier Models</h3>
-              <ul className="grid sm:grid-cols-2 gap-2 list-disc list-inside text-slate-300 text-xs sm:text-sm">
-                <li><strong>Claude 1 &amp; Claude Instant (2023):</strong> First versions; Instant was the faster, cheaper option.</li>
-                <li><strong>Claude 2 &amp; 2.1 (2023):</strong> Public chatbot, better coding, and a 200K token context window.</li>
-                <li><strong>Claude 3 family (2024):</strong> Introduced Haiku, Sonnet, and Opus tiers plus image understanding.</li>
-                <li><strong>Claude 3.5 Sonnet &amp; Haiku (2024):</strong> Stronger performance, Artifacts, and computer use.</li>
-                <li><strong>Claude 3.7 Sonnet (2025):</strong> The first hybrid reasoning model.</li>
-                <li><strong>Claude 4, 4.1 &amp; 4.5 families (2025):</strong> Better coding and long, agent-style tasks.</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Quick Guide to Choosing</h3>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {[
-                  ['Need speed & low cost', 'Haiku'],
-                  ['Need an all-rounder', 'Sonnet'],
-                  ['Need best standard quality', 'Opus'],
-                  ['Need highest capability', 'Fable / Mythos'],
-                ].map(([need, pick]) => (
-                  <div
-                    key={need}
-                    className="p-4 rounded-2xl bg-cosmos-800/70 border border-amber-400/20 text-center"
-                  >
-                    <div className="text-xs text-slate-400 mb-1">{need}</div>
-                    <div className="text-sm sm:text-base font-extrabold text-amber-300">{pick}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </SectionCard>
-
-          <SectionCard id="comparison-table" badge="At a Glance" title="Claude Model Comparison Table">
-            {/* Mobile Tap-Friendly Cards */}
-            <div className="sm:hidden space-y-2.5">
-              {[
-                ['Haiku 5.5', 'Fastest', 'Good', 'Lowest', 'Quick, simple, high-volume tasks'],
-                ['Sonnet 5.5 / 5.6', 'Fast', 'Strong', 'Medium', 'Everyday writing, coding, analysis'],
-                ['Opus 5.6', 'Slower', 'Very high', 'Higher', 'Hard, complex, long tasks'],
-                ['Fable / Mythos', 'Varies', 'Highest', 'Highest', 'Most demanding work'],
-              ].map(([model, speed, cap, cost, best]) => (
-                <div
-                  key={model}
-                  className="p-4 rounded-2xl bg-cosmos-800/70 border border-white/10"
-                >
-                  <div className="font-bold text-amber-300 text-sm mb-1.5">{model}</div>
-                  <div className="grid grid-cols-3 gap-2 text-xs text-slate-300 mb-1.5">
-                    <div><span className="text-slate-400 block text-[11px]">Speed</span>{speed}</div>
-                    <div><span className="text-slate-400 block text-[11px]">Capability</span>{cap}</div>
-                    <div><span className="text-slate-400 block text-[11px]">Cost</span>{cost}</div>
-                  </div>
-                  <div className="text-xs text-emerald-300"><strong>Best use:</strong> {best}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* Desktop Table */}
-            <div className="hidden sm:block overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead>
-                  <tr className="border-b border-white/10 text-amber-300">
-                    <th className="py-2.5 pr-4">Model</th>
-                    <th className="py-2.5 pr-4">Speed</th>
-                    <th className="py-2.5 pr-4">Capability</th>
-                    <th className="py-2.5 pr-4">Cost</th>
-                    <th className="py-2.5">Best use</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5">
-                  {[
-                    ['Haiku 5.5', 'Fastest', 'Good', 'Lowest', 'Quick, simple, high-volume tasks'],
-                    ['Sonnet 5.5 / 5.6', 'Fast', 'Strong', 'Medium', 'Everyday writing, coding, analysis'],
-                    ['Opus 5.6', 'Slower', 'Very high', 'Higher', 'Hard, complex, long tasks'],
-                    ['Fable / Mythos', 'Varies', 'Highest', 'Highest', 'Most demanding work'],
-                  ].map(([model, speed, cap, cost, best]) => (
-                    <tr key={model} className="hover:bg-white/5 transition">
-                      <td className="py-2.5 pr-4 font-bold text-amber-300">{model}</td>
-                      <td className="py-2.5 pr-4 text-slate-300">{speed}</td>
-                      <td className="py-2.5 pr-4 text-slate-300">{cap}</td>
-                      <td className="py-2.5 pr-4 text-slate-300">{cost}</td>
-                      <td className="py-2.5 text-slate-300">{best}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <SectionCard id="claude-5-6" badge="Step 13 • Latest 2026" title="Claude 5.6 Generation">
+            <p>
+              The newest standard model lineup refining speed, everyday balance, and peak reasoning quality across all three tiers:
+            </p>
+            <SubGrid
+              items={[
+                ['Claude Haiku 5.6 (claude-haiku-5-6)', 'Latest fast, low-cost tier with stronger instruction following, faster lightweight coding, improved summarization, structured data extraction, and reliable high-volume agent routing.'],
+                ['Claude Sonnet 5.6 (claude-sonnet-5-6)', 'Newer balanced everyday model offering the latest version of the Sonnet tier for writing, coding, and analysis.'],
+                ['Claude Opus 5.6 (claude-opus-5-6)', 'Most capable standard-tier model for complex coding projects, deep analysis, and long multi-step tasks where quality matters most.'],
+              ]}
+            />
           </SectionCard>
 
           <SectionCard id="where-used" badge="Ecosystem" title="Where Claude Models Can Be Used">
@@ -480,15 +396,120 @@ export const ClaudeEvolution: React.FC = () => {
             </p>
           </SectionCard>
 
-          <SectionCard id="overview" badge="2023 → 2026" title="Overall Evolution of Claude AI">
-            <SubGrid
-              items={[
-                ['2023: Claude 1 & 2', 'Conversational AI, ~200K context, and improved document analysis.'],
-                ['2024: Claude 3 & 3.5', 'Haiku/Sonnet/Opus tiers, multimodal vision, Artifacts, and Computer Use.'],
-                ['2025: Claude 3.7, 4 & 4.5', 'Hybrid reasoning, Claude Code, and multi-step agentic engineering.'],
-                ['2026: Claude 4.6, Mythos, Fable & 5.5', '1M context beta, defensive cybersecurity, and long-horizon autonomous workflows.'],
-              ]}
-            />
+          <SectionCard id="comparison-table" badge="At a Glance" title="Claude 1 to 5.6 Evolution Matrix">
+            {/* Mobile Tap-Friendly Cards */}
+            <div className="sm:hidden space-y-2.5">
+              {matrixRows.map(([targetId, gen, yr, tiers, brk]) => (
+                <a
+                  key={gen}
+                  href={`#${targetId}`}
+                  className="block p-3.5 rounded-2xl bg-cosmos-800/70 border border-white/10 active:scale-[0.99] transition"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-bold text-sm text-amber-300 underline">{gen}</span>
+                    <span className="text-xs font-mono text-slate-400 shrink-0">{yr} • {tiers}</span>
+                  </div>
+                  <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">{brk}</div>
+                </a>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-white/10 text-amber-300">
+                    <th className="py-2.5 pr-4">Generation</th>
+                    <th className="py-2.5 pr-4">Year</th>
+                    <th className="py-2.5 pr-4">Models / Tiers</th>
+                    <th className="py-2.5">Key Breakthrough</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {matrixRows.map(([targetId, gen, yr, tiers, brk]) => (
+                    <tr key={gen} className="hover:bg-white/5 transition">
+                      <td className="py-2.5 pr-4 font-bold">
+                        <a href={`#${targetId}`} className="text-amber-300 underline decoration-amber-500/40 hover:text-amber-200">
+                          {gen}
+                        </a>
+                      </td>
+                      <td className="py-2.5 pr-4 text-amber-300 font-mono">{yr}</td>
+                      <td className="py-2.5 pr-4 text-slate-300">{tiers}</td>
+                      <td className="py-2.5 text-slate-300">{brk}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="pt-4">
+              <h3 className="text-base sm:text-lg font-bold text-white mb-3">Speed, Capability &amp; Cost Comparison</h3>
+              <div className="sm:hidden space-y-2.5 mb-4">
+                {[
+                  ['Haiku 5.5 / 5.6', 'Fastest', 'Good', 'Lowest', 'Quick, simple, high-volume tasks'],
+                  ['Sonnet 5.5 / 5.6', 'Fast', 'Strong', 'Medium', 'Everyday writing, coding, analysis'],
+                  ['Opus 5.6', 'Slower', 'Very high', 'Higher', 'Hard, complex, long tasks'],
+                  ['Fable / Mythos', 'Varies', 'Highest', 'Highest', 'Most demanding work'],
+                ].map(([model, speed, cap, cost, best]) => (
+                  <div key={model} className="p-4 rounded-2xl bg-cosmos-800/70 border border-white/10">
+                    <div className="font-bold text-amber-300 text-sm mb-1.5">{model}</div>
+                    <div className="grid grid-cols-3 gap-2 text-xs text-slate-300 mb-1.5">
+                      <div><span className="text-slate-400 block text-[11px]">Speed</span>{speed}</div>
+                      <div><span className="text-slate-400 block text-[11px]">Capability</span>{cap}</div>
+                      <div><span className="text-slate-400 block text-[11px]">Cost</span>{cost}</div>
+                    </div>
+                    <div className="text-xs text-emerald-300"><strong>Best use:</strong> {best}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden sm:block overflow-x-auto mb-4">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-white/10 text-amber-300">
+                      <th className="py-2.5 pr-4">Model</th>
+                      <th className="py-2.5 pr-4">Speed</th>
+                      <th className="py-2.5 pr-4">Capability</th>
+                      <th className="py-2.5 pr-4">Cost</th>
+                      <th className="py-2.5">Best use</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/5">
+                    {[
+                      ['Haiku 5.5 / 5.6', 'Fastest', 'Good', 'Lowest', 'Quick, simple, high-volume tasks'],
+                      ['Sonnet 5.5 / 5.6', 'Fast', 'Strong', 'Medium', 'Everyday writing, coding, analysis'],
+                      ['Opus 5.6', 'Slower', 'Very high', 'Higher', 'Hard, complex, long tasks'],
+                      ['Fable / Mythos', 'Varies', 'Highest', 'Highest', 'Most demanding work'],
+                    ].map(([model, speed, cap, cost, best]) => (
+                      <tr key={model} className="hover:bg-white/5 transition">
+                        <td className="py-2.5 pr-4 font-bold text-amber-300">{model}</td>
+                        <td className="py-2.5 pr-4 text-slate-300">{speed}</td>
+                        <td className="py-2.5 pr-4 text-slate-300">{cap}</td>
+                        <td className="py-2.5 pr-4 text-slate-300">{cost}</td>
+                        <td className="py-2.5 text-slate-300">{best}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 className="text-base sm:text-lg font-bold text-white mb-3">Quick Guide to Choosing</h3>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {[
+                  ['Need speed & low cost', 'Haiku'],
+                  ['Need an all-rounder', 'Sonnet'],
+                  ['Need best standard quality', 'Opus'],
+                  ['Need highest capability', 'Fable / Mythos'],
+                ].map(([need, pick]) => (
+                  <div
+                    key={need}
+                    className="p-4 rounded-2xl bg-cosmos-800/70 border border-amber-400/20 text-center"
+                  >
+                    <div className="text-xs text-slate-400 mb-1">{need}</div>
+                    <div className="text-sm sm:text-base font-extrabold text-amber-300">{pick}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </SectionCard>
 
           <SectionCard id="future" badge="Looking Ahead" title="Future of Claude AI &amp; Official References">
@@ -499,7 +520,7 @@ export const ClaudeEvolution: React.FC = () => {
             <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-white font-semibold flex items-start gap-3">
               <Rocket className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
               <span>
-                From Claude 1 to Claude 5.5: moving from conversational systems toward reliable, controllable AI agents.
+                From Claude 1 to Claude 5.6: moving from conversational systems toward reliable, controllable AI agents.
               </span>
             </div>
             <div className="pt-2 space-y-1.5 text-xs text-slate-400">
