@@ -16,6 +16,7 @@ const toc = [
   { id: 'mythos', label: 'Mythos & Glasswing' },
   { id: 'fable', label: 'Claude Fable (2026)' },
   { id: 'claude-5-5', label: 'Claude 5.5 (2026)' },
+  { id: 'models-explained', label: 'Models Explained' },
   { id: 'overview', label: 'Overall Evolution' },
   { id: 'future', label: 'Future & References' },
 ];
@@ -267,6 +268,102 @@ export const ClaudeEvolution: React.FC = () => {
                 ['Claude Haiku 5.5', 'Fast, high-volume AI for Q&A, information extraction, classification, and automated routing.'],
               ]}
             />
+          </SectionCard>
+
+          <SectionCard id="models-explained" badge="Tier Guide • Current Lineup" title="Claude Models Explained">
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">How the Models Are Organized</h3>
+              <p>
+                Claude models come in tiers. Smaller models are faster and cheaper, and larger ones are more capable
+                but slower and costlier. Anthropic offers several so people can pick the right balance of speed, cost,
+                and ability for the job.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Current Models</h3>
+              <SubGrid
+                items={[
+                  [
+                    'Claude Haiku 5.5 (claude-haiku-5-5)',
+                    'The fastest and lightest model. Best for quick, simple tasks such as short answers, classification, summaries, and apps that need instant replies at low cost.',
+                  ],
+                  [
+                    'Claude Sonnet 5.5 (claude-sonnet-5-5)',
+                    'The balanced everyday model. Smart and efficient, handling writing, coding, analysis, and research well without being slow or expensive.',
+                  ],
+                  [
+                    'Claude Sonnet 5.6 (claude-sonnet-5-6)',
+                    'The newer Sonnet. Has the same balanced role as Sonnet 5.5 and is the latest version of the everyday tier.',
+                  ],
+                  [
+                    'Claude Opus 5.6 (claude-opus-5-6)',
+                    'The most capable model of the standard tiers. Best for hard problems such as complex coding, deep analysis, and long multi-step tasks, where quality matters more than speed.',
+                  ],
+                  [
+                    'Claude Fable 5.2 (claude-fable-5-2)',
+                    'A top-tier model from the Mythos generation. Shares the same underlying model as Mythos 5.2, but adds extra safety measures for biology and cybersecurity.',
+                  ],
+                ]}
+              />
+            </div>
+
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">The Mythos Tier</h3>
+              <p className="mb-3">
+                The Mythos tier sits above Opus and is Anthropic&apos;s most powerful class of model.
+              </p>
+              <SubGrid
+                items={[
+                  [
+                    'Claude Mythos 5.2',
+                    'The current Mythos-generation model, sharing its underlying model with Fable 5.2.',
+                  ],
+                  [
+                    'Claude Mythos Preview',
+                    'The first Mythos-class model. Not public and used only by a small number of trusted organizations through Project Glasswing.',
+                  ],
+                ]}
+              />
+              <div className="mt-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-xs sm:text-sm text-amber-200 leading-relaxed">
+                <strong>Release &amp; Access Timeline:</strong> Fable 5 and Mythos 5 were first released on{' '}
+                <strong>June 9, 2026</strong>. Access was suspended on <strong>June 12, 2026</strong> to comply with
+                U.S. Department of Commerce export controls. The controls were lifted on <strong>June 30</strong>, and
+                access was restored on <strong>July 1, 2026</strong>.
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Earlier Models</h3>
+              <ul className="grid sm:grid-cols-2 gap-2 list-disc list-inside text-slate-300 text-xs sm:text-sm">
+                <li><strong>Claude 1 &amp; Claude Instant (2023):</strong> First versions; Instant was the faster, cheaper option.</li>
+                <li><strong>Claude 2 &amp; 2.1 (2023):</strong> Public chatbot, better coding, and a 200K token context window.</li>
+                <li><strong>Claude 3 family (2024):</strong> Introduced Haiku, Sonnet, and Opus tiers plus image understanding.</li>
+                <li><strong>Claude 3.5 Sonnet &amp; Haiku (2024):</strong> Stronger performance, Artifacts, and computer use.</li>
+                <li><strong>Claude 3.7 Sonnet (2025):</strong> The first hybrid reasoning model.</li>
+                <li><strong>Claude 4, 4.1 &amp; 4.5 families (2025):</strong> Better coding and long, agent-style tasks.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Quick Guide to Choosing</h3>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {[
+                  ['Need speed & low cost', 'Haiku'],
+                  ['Need an all-rounder', 'Sonnet'],
+                  ['Need best standard quality', 'Opus'],
+                  ['Need highest capability', 'Fable / Mythos'],
+                ].map(([need, pick]) => (
+                  <div
+                    key={need}
+                    className="p-4 rounded-2xl bg-cosmos-800/70 border border-amber-400/20 text-center"
+                  >
+                    <div className="text-xs text-slate-400 mb-1">{need}</div>
+                    <div className="text-sm sm:text-base font-extrabold text-amber-300">{pick}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </SectionCard>
 
           <SectionCard id="overview" badge="2023 → 2026" title="Overall Evolution of Claude AI">
