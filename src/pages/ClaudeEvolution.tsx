@@ -5,6 +5,7 @@ import { Brain, ArrowLeft, Search, Rocket, ExternalLink } from 'lucide-react';
 
 const toc = [
   { id: 'intro', label: 'Introduction' },
+  { id: 'key-concepts', label: 'Key Concepts' },
   { id: 'early-claude', label: 'Claude 1 & 2 (2023)' },
   { id: 'claude-3', label: 'Claude 3 (2024)' },
   { id: 'claude-3-5', label: 'Claude 3.5 (2024)' },
@@ -17,6 +18,9 @@ const toc = [
   { id: 'fable', label: 'Claude Fable (2026)' },
   { id: 'claude-5-5', label: 'Claude 5.5 (2026)' },
   { id: 'models-explained', label: 'Models Explained' },
+  { id: 'comparison-table', label: 'Comparison Table' },
+  { id: 'where-used', label: 'Where Claude Is Used' },
+  { id: 'safety-limitations', label: 'Training, Safety & Limits' },
   { id: 'overview', label: 'Overall Evolution' },
   { id: 'future', label: 'Future & References' },
 ];
@@ -158,6 +162,25 @@ export const ClaudeEvolution: React.FC = () => {
               assistants, Claude evolved from natural-language Q&amp;A and summarization into multimodal understanding,
               complex coding, extended reasoning, tool use, and autonomous AI agents.
             </p>
+          </SectionCard>
+
+          <SectionCard id="key-concepts" badge="Foundations" title="Key Concepts">
+            <p className="mb-2">
+              Understanding these six concepts helps clarify how Claude models work and differ from one another:
+            </p>
+            <SubGrid
+              items={[
+                ['Token', 'The small piece of text (a word or part of a word) that a model reads and writes. Usage and limits are measured in tokens.'],
+                ['Context window', 'How much text the model can keep in mind at once. Claude 2.1 introduced a 200K token window, and later models kept long context as a focus.'],
+                ['Multimodal', 'Able to understand more than text. Claude can read images, screenshots, charts, and PDFs.'],
+                ['Reasoning', 'The ability to think step by step before answering—helping with math, logic, and complex coding.'],
+                ['Tool use', 'The ability to call tools such as web search, code execution, and file creation.'],
+                ['Agent', 'A model that plans and completes multi-step tasks on its own using tools.'],
+              ]}
+            />
+            <div className="mt-3 p-3.5 rounded-2xl bg-cosmos-950/70 border border-amber-400/20 font-mono text-xs sm:text-sm text-amber-300 text-center">
+              Haiku &rarr; Sonnet &rarr; Opus &rarr; Mythos tier
+            </div>
           </SectionCard>
 
           <SectionCard id="early-claude" badge="2023" title="The Early Claude Models (Claude 1 &amp; Claude 2)">
@@ -364,6 +387,97 @@ export const ClaudeEvolution: React.FC = () => {
                 ))}
               </div>
             </div>
+          </SectionCard>
+
+          <SectionCard id="comparison-table" badge="At a Glance" title="Claude Model Comparison Table">
+            {/* Mobile Tap-Friendly Cards */}
+            <div className="sm:hidden space-y-2.5">
+              {[
+                ['Haiku 5.5', 'Fastest', 'Good', 'Lowest', 'Quick, simple, high-volume tasks'],
+                ['Sonnet 5.5 / 5.6', 'Fast', 'Strong', 'Medium', 'Everyday writing, coding, analysis'],
+                ['Opus 5.6', 'Slower', 'Very high', 'Higher', 'Hard, complex, long tasks'],
+                ['Fable / Mythos', 'Varies', 'Highest', 'Highest', 'Most demanding work'],
+              ].map(([model, speed, cap, cost, best]) => (
+                <div
+                  key={model}
+                  className="p-4 rounded-2xl bg-cosmos-800/70 border border-white/10"
+                >
+                  <div className="font-bold text-amber-300 text-sm mb-1.5">{model}</div>
+                  <div className="grid grid-cols-3 gap-2 text-xs text-slate-300 mb-1.5">
+                    <div><span className="text-slate-400 block text-[11px]">Speed</span>{speed}</div>
+                    <div><span className="text-slate-400 block text-[11px]">Capability</span>{cap}</div>
+                    <div><span className="text-slate-400 block text-[11px]">Cost</span>{cost}</div>
+                  </div>
+                  <div className="text-xs text-emerald-300"><strong>Best use:</strong> {best}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-white/10 text-amber-300">
+                    <th className="py-2.5 pr-4">Model</th>
+                    <th className="py-2.5 pr-4">Speed</th>
+                    <th className="py-2.5 pr-4">Capability</th>
+                    <th className="py-2.5 pr-4">Cost</th>
+                    <th className="py-2.5">Best use</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {[
+                    ['Haiku 5.5', 'Fastest', 'Good', 'Lowest', 'Quick, simple, high-volume tasks'],
+                    ['Sonnet 5.5 / 5.6', 'Fast', 'Strong', 'Medium', 'Everyday writing, coding, analysis'],
+                    ['Opus 5.6', 'Slower', 'Very high', 'Higher', 'Hard, complex, long tasks'],
+                    ['Fable / Mythos', 'Varies', 'Highest', 'Highest', 'Most demanding work'],
+                  ].map(([model, speed, cap, cost, best]) => (
+                    <tr key={model} className="hover:bg-white/5 transition">
+                      <td className="py-2.5 pr-4 font-bold text-amber-300">{model}</td>
+                      <td className="py-2.5 pr-4 text-slate-300">{speed}</td>
+                      <td className="py-2.5 pr-4 text-slate-300">{cap}</td>
+                      <td className="py-2.5 pr-4 text-slate-300">{cost}</td>
+                      <td className="py-2.5 text-slate-300">{best}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </SectionCard>
+
+          <SectionCard id="where-used" badge="Ecosystem" title="Where Claude Models Can Be Used">
+            <SubGrid
+              items={[
+                ['The Claude App', 'Available on web, desktop, and mobile for everyday conversation, writing, and analysis.'],
+                ['Claude Code', 'Agentic coding from the terminal, web, desktop, and mobile.'],
+                ['Claude Security', 'Finds and patches vulnerabilities in a codebase.'],
+                ['Claude API & Console', 'For developers building their own custom applications.'],
+                ['Tool Integrations', 'Use Claude inside Chrome, Microsoft 365, Google Workspace, and Slack.'],
+              ]}
+            />
+          </SectionCard>
+
+          <SectionCard id="safety-limitations" badge="Responsible AI" title="Training, Safety &amp; Limitations">
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">How Claude Is Trained and Kept Safe</h3>
+              <p>
+                Claude is first trained on large amounts of text to learn language. It is then refined using human
+                feedback and Anthropic&apos;s safety methods—including <strong className="text-white">Constitutional AI</strong>,
+                where the model is guided by a written set of principles. The goal is for Claude to be{' '}
+                <strong className="text-amber-300">helpful, honest, and harmless</strong>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Limitations</h3>
+              <ul className="grid sm:grid-cols-2 gap-2 list-disc list-inside text-slate-300 text-sm">
+                <li>Can make mistakes or sound confident when wrong—verify important facts.</li>
+                <li>Without web search, knowledge stops at its training cutoff.</li>
+                <li>Refuses harmful requests, such as building weapons or malware.</li>
+              </ul>
+            </div>
+            <p className="text-xs text-amber-200/90 p-3 rounded-xl bg-amber-500/10 border border-amber-400/20">
+              <strong>Note:</strong> Verify the exact 2026 release dates on Anthropic&apos;s official website before final use.
+            </p>
           </SectionCard>
 
           <SectionCard id="overview" badge="2023 → 2026" title="Overall Evolution of Claude AI">
