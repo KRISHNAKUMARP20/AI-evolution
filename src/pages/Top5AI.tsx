@@ -41,9 +41,10 @@ const top5AIs = [
   {
     name: 'Grok',
     maker: 'xAI',
-    desc: 'Real-time conversational AI with live X integration.',
+    desc: 'Real-time conversational AI with live X integration (Grok-0 to Grok 4.7, Imagine & Voice).',
     icon: Zap,
-    active: false,
+    active: true,
+    to: '/grok',
     gradient: 'from-slate-500 to-zinc-700',
   },
 ];
@@ -91,7 +92,7 @@ export const Top5AI: React.FC = () => {
                   <div className="text-xs text-cyan-300 mb-3">{ai.maker}</div>
                   <p className="text-sm text-slate-300 mb-4">{ai.desc}</p>
                   <div className="text-sm font-semibold text-cyan-400 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-                    Open ChatGPT Evolution <ArrowRight className="w-4 h-4" />
+                    Open {ai.name} Evolution <ArrowRight className="w-4 h-4" />
                   </div>
                 </Link>
               </motion.div>
