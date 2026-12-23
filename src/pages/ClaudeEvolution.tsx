@@ -19,6 +19,8 @@ const toc = [
   { id: 'fable', label: 'Fable & Mythos 5.x (2026)' },
   { id: 'claude-5-5', label: 'Claude 5.5 (2026)' },
   { id: 'claude-5-6', label: 'Claude 5.6 (2026)' },
+  { id: 'how-claude-works', label: 'How Claude Works' },
+  { id: 'capabilities', label: 'Capabilities & Applications' },
   { id: 'where-used', label: 'Where Claude Is Used' },
   { id: 'safety-limitations', label: 'Training, Safety & Limits' },
   { id: 'comparison-table', label: 'Claude 1 to 5.6 Matrix' },
@@ -389,6 +391,40 @@ export const ClaudeEvolution: React.FC = () => {
                 Anthropic &ndash; Claude Opus 5.6 and Sonnet 5.6 <ExternalLink className="w-3 h-3" />
               </a>
             </p>
+          </SectionCard>
+
+          <SectionCard id="how-claude-works" badge="Architecture &amp; Pipeline" title="How Claude Works">
+            <div className="p-3.5 rounded-2xl bg-cosmos-950/80 border border-amber-400/20 font-mono text-xs sm:text-sm text-amber-300 text-center">
+              Prompt &amp; Files &rarr; Tokenization &rarr; Context Window &rarr; Transformer Attention &rarr; Extended Thinking &rarr; Constitutional Safety &rarr; Response / Tool Action
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
+              {[
+                ['01. Input & Files', 'Accepts text, codebases, PDFs, spreadsheets, screenshots, and dense charts together.'],
+                ['02. Tokenization', 'Splits language and code into sub-word tokens measured against the context limit.'],
+                ['03. Long Context Attention', 'Maintains up to 200K tokens (and 1M beta in 4.6+) so large projects stay in memory.'],
+                ['04. Hybrid Reasoning', 'Switches between fast direct replies and extended step-by-step thinking on hard tasks.'],
+                ['05. Constitutional Safety', 'Applies Anthropic’s principle-guided alignment to keep outputs helpful, honest, and harmless.'],
+                ['06. Tools & Agent Execution', 'Calls web search, runs code, edits files, or operates computer interfaces step by step.'],
+              ].map(([step, desc]) => (
+                <div key={step} className="p-4 rounded-2xl bg-cosmos-800/60 border border-white/5">
+                  <div className="text-xs font-mono text-amber-300 mb-1">{step}</div>
+                  <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">{desc}</div>
+                </div>
+              ))}
+            </div>
+          </SectionCard>
+
+          <SectionCard id="capabilities" badge="Real-World Impact" title="Core Capabilities &amp; Applications">
+            <SubGrid
+              items={[
+                ['Software Engineering & Claude Code', 'Reads multi-file repositories, writes features, fixes bugs, runs tests, and builds full-stack apps from terminal or desktop.'],
+                ['Deep Document & Financial Analysis', 'Audits hundreds of pages, extracts structured tables, reviews contracts, and generates spreadsheets or slide decks.'],
+                ['Visual & Spatial Understanding', 'Interprets screenshots, dense charts, diagrams, front-end layouts, 3D models, and interactive simulations.'],
+                ['Artifacts Interactive Workspace', 'Generates live HTML/React prototypes, SVG graphics, flowcharts, and documents side-by-side for instant iteration.'],
+                ['Computer Use & Automation', 'Views screens, moves cursors, clicks UI elements, types text, and completes multi-step browser or Linux workflows.'],
+                ['Defensive Cybersecurity', 'Identifies and patches codebase vulnerabilities via Claude Security, Cyber Verification, and Project Glasswing.'],
+              ]}
+            />
           </SectionCard>
 
           <SectionCard id="where-used" badge="Ecosystem" title="Where Claude Models Can Be Used">
