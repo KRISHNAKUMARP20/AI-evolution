@@ -37,17 +37,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
 
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session?.user) {
-        const email = data.session.user.email || '';
-        setUser({
-          id: data.session.user.id,
-          email,
-          username: email.split('@')[0],
-        });
-      }
-      setLoading(false);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (data.session?.user) {
+          const email = data.session.user.email || '';
+          setUser({
+            id: data.session.user.id,
+            email,
+            username: email.split('@')[0],
+          });
+        }
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
@@ -60,6 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } else {
         setUser(null);
       }
+      setLoading(false);
     });
 
     return () => {

@@ -18,6 +18,19 @@ export const Login: React.FC = () => {
   const from = (location.state as { from?: string })?.from || '/top-ai';
 
   useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    const hashParams = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const authError =
+      searchParams.get('error_description') ||
+      hashParams.get('error_description') ||
+      searchParams.get('error') ||
+      hashParams.get('error');
+    if (authError) {
+      setError(authError);
+    }
+  }, [location.search, location.hash]);
+
+  useEffect(() => {
     if (user) {
       navigate(from, { replace: true });
     }
