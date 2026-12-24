@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Zap, ArrowLeft, Search, Rocket } from 'lucide-react';
+import { Zap, ArrowLeft, Search, Rocket, ExternalLink } from 'lucide-react';
 
 const toc = [
   { id: 'intro', label: 'Introduction' },
@@ -17,6 +17,9 @@ const toc = [
   { id: 'grok-imagine-image', label: 'Grok Imagine Image' },
   { id: 'grok-imagine-video', label: 'Grok Imagine Video' },
   { id: 'grok-voice', label: 'Grok Voice AI' },
+  { id: 'how-grok-works', label: 'How Grok Works' },
+  { id: 'where-used', label: 'Where Grok Is Used' },
+  { id: 'safety-limitations', label: 'Training, Safety & Limits' },
   { id: 'tech-evolution', label: '6 Technological Stages' },
   { id: 'summary-matrix', label: 'Grok Evolution Matrix' },
   { id: 'conclusion', label: 'Conclusion' },
@@ -337,6 +340,59 @@ export const GrokEvolution: React.FC = () => {
             />
           </SectionCard>
 
+          <SectionCard id="how-grok-works" badge="Architecture &amp; Pipeline" title="How Grok Works">
+            <div className="p-3.5 rounded-2xl bg-cosmos-950/80 border border-cyan-400/20 font-mono text-xs sm:text-sm text-cyan-300 text-center">
+              Prompt &amp; Media &rarr; Tokenization &rarr; MoE &amp; Colossus &rarr; Think &amp; DeepSearch &rarr; Tool / Agent Execution &rarr; Response / Media Output
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
+              {[
+                ['01. Multimodal Input', 'Accepts text, codebases, screenshots, diagrams, documents, and spoken audio.'],
+                ['02. Mixture-of-Experts (MoE)', 'Activates specialized expert sub-networks per token (pioneered in 314B Grok-1).'],
+                ['03. Long-Context Memory', 'Scales from 128K tokens (Grok-1.5) up to reported million-token project contexts.'],
+                ['04. Think & DeepSearch', 'Spends extra inference compute on complex math/code and synthesizes multi-source research.'],
+                ['05. Tool & Multi-Agent Loop', 'Calls web search, calculators, code environments, or coordinates parallel Heavy agents.'],
+                ['06. Imagine & Voice Output', 'Generates written answers, software, Aurora/Imagine visuals, videos, or real-time speech.'],
+              ].map(([step, desc]) => (
+                <div key={step} className="p-4 rounded-2xl bg-cosmos-800/60 border border-white/5">
+                  <div className="text-xs font-mono text-cyan-300 mb-1">{step}</div>
+                  <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">{desc}</div>
+                </div>
+              ))}
+            </div>
+          </SectionCard>
+
+          <SectionCard id="where-used" badge="Ecosystem" title="Where Grok Models Can Be Used">
+            <SubGrid
+              items={[
+                ['Grok Web & Mobile App', 'Conversational AI, Think mode, DeepSearch, and voice/image interaction on grok.com and mobile.'],
+                ['X Platform Integration', 'Real-time access to public discussions and trending information on X (starting with X Premium+).'],
+                ['xAI API & Developer Console', 'REST API access for Grok reasoning, fast, vision, coding, Imagine, and Voice models.'],
+                ['Coding & Build Agents', 'Grok Code Fast 1 and Grok Build 0.1 for multi-file debugging, full-stack apps, and terminal workflows.'],
+                ['Open-Weight Research', 'Grok-1 Apache 2.0 open weights enabling local experimentation, fine-tuning, and academic study.'],
+              ]}
+            />
+          </SectionCard>
+
+          <SectionCard id="safety-limitations" badge="Responsible AI" title="Training, Safety &amp; Limitations">
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Colossus Training &amp; Alignment</h3>
+              <p>
+                Grok models are trained on xAI&apos;s <strong className="text-white">Colossus</strong> supercomputing cluster
+                using large-scale pre-training followed by reinforcement learning to improve reasoning accuracy, tool use,
+                and helpfulness.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Limitations</h3>
+              <ul className="grid sm:grid-cols-2 gap-2 list-disc list-inside text-slate-300 text-sm">
+                <li>Can generate inaccurate or fabricated details—always verify critical facts and code.</li>
+                <li>Real-time X/web search results depend on source accuracy and availability.</li>
+                <li>Complex multi-agent and coding tasks still require human review and oversight.</li>
+                <li>Future-dated 2026 specifications should be verified against official xAI announcements.</li>
+              </ul>
+            </div>
+          </SectionCard>
+
           <SectionCard id="tech-evolution" badge="6 Stages" title="Overall Technological Evolution of Grok">
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {[
@@ -396,6 +452,25 @@ export const GrokEvolution: React.FC = () => {
                 </tbody>
               </table>
             </div>
+            <div className="pt-4">
+              <h3 className="text-base sm:text-lg font-bold text-white mb-3">Quick Guide to Choosing</h3>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {[
+                  ['Need speed & low latency', 'Fast / mini'],
+                  ['Need coding & debugging', 'Code Fast 1 / Build'],
+                  ['Need deep reasoning & agents', 'Think / Heavy / Multi-Agent'],
+                  ['Need image, video or voice', 'Imagine / Voice'],
+                ].map(([need, pick]) => (
+                  <div
+                    key={need}
+                    className="p-4 rounded-2xl bg-cosmos-800/70 border border-cyan-400/20 text-center"
+                  >
+                    <div className="text-xs text-slate-400 mb-1">{need}</div>
+                    <div className="text-sm sm:text-base font-extrabold text-cyan-300">{pick}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </SectionCard>
 
           <SectionCard id="conclusion" badge="2023 → 2026" title="Conclusion – From Grok-0 to the Advanced AI Era">
@@ -411,6 +486,26 @@ export const GrokEvolution: React.FC = () => {
                 how language understanding, reasoning, coding, visual generation, video creation, voice interaction, and
                 autonomous agents come together to create a more capable AI ecosystem.
               </span>
+            </div>
+            <div className="pt-2 space-y-1.5 text-xs text-slate-400">
+              <div className="font-semibold text-cyan-300">Official References:</div>
+              <div className="flex flex-wrap gap-3">
+                {[
+                  ['xAI Official', 'https://x.ai/'],
+                  ['Grok', 'https://grok.com/'],
+                  ['xAI Docs', 'https://docs.x.ai/'],
+                ].map(([label, url]) => (
+                  <a
+                    key={label}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-cyan-300 hover:underline"
+                  >
+                    {label} <ExternalLink className="w-3 h-3" />
+                  </a>
+                ))}
+              </div>
             </div>
           </SectionCard>
         </div>
