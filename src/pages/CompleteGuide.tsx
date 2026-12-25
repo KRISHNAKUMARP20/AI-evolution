@@ -132,7 +132,7 @@ export const CompleteGuide: React.FC = () => {
       </div>
 
       {/* Mobile Quick Chapter Bar */}
-      <div className="lg:hidden -mx-4 px-4 mb-6 overflow-x-auto pb-2 flex gap-2">
+      <div className="lg:hidden sticky top-16 z-30 -mx-4 px-4 py-2 mb-6 overflow-x-auto flex gap-2 backdrop-blur-md">
         {filteredToc.map((item) => (
           <a
             key={item.id}

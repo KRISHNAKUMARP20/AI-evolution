@@ -139,7 +139,7 @@ export const GeminiEvolution: React.FC = () => {
   );
 
   return (
-    <div className="gemini-theme relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="gemini-theme relative overflow-x-clip max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.16, 0.28, 0.16] }}
         transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -182,7 +182,7 @@ export const GeminiEvolution: React.FC = () => {
       </motion.div>
 
       {/* Mobile Quick Chapter Bar */}
-      <div className="lg:hidden -mx-4 px-4 mb-6 overflow-x-auto pb-2 flex gap-2 relative z-10">
+      <div className="lg:hidden sticky top-16 z-30 -mx-4 px-4 py-2 mb-6 overflow-x-auto flex gap-2 backdrop-blur-md">
         {filteredToc.map((item) => (
           <a
             key={item.id}
