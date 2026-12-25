@@ -44,7 +44,7 @@ const SectionCard: React.FC<{ id: string; badge?: string; title: string; childre
       </span>
     )}
     <h2 className="text-xl sm:text-3xl font-extrabold text-white mb-4 leading-snug gradient-text">{title}</h2>
-    <div className="space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base">{children}</div>
+    <div className="space-y-4 text-slate-300 leading-relaxed text-base sm:text-[17px]">{children}</div>
   </motion.section>
 );
 
@@ -67,14 +67,14 @@ const SubGrid: React.FC<{ items: [string, string][] }> = ({ items }) => {
             }`}
           >
             <div className="flex items-start justify-between gap-2 mb-1.5">
-              <span className="font-bold text-cyan-300 text-sm sm:text-base leading-snug">{name}</span>
-              <span className="text-[11px] font-mono text-slate-400 shrink-0 pt-0.5">
+              <span className="font-bold text-cyan-300 text-base sm:text-lg leading-snug">{name}</span>
+              <span className="text-xs font-mono text-slate-400 shrink-0 pt-0.5">
                 {isOpen ? 'Hide' : 'Purpose'}
               </span>
             </div>
-            <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">{desc}</div>
+            <div className="text-sm sm:text-base text-slate-300 leading-relaxed">{desc}</div>
             {isOpen && (
-              <div className="mt-2.5 pt-2.5 border-t border-white/10 text-xs text-emerald-300 leading-relaxed">
+              <div className="mt-2.5 pt-2.5 border-t border-white/10 text-sm text-emerald-300 leading-relaxed">
                 <strong>Purpose &amp; Use Case:</strong> {desc}
               </div>
             )}
@@ -150,7 +150,7 @@ export const CompleteGuide: React.FC = () => {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="block px-2.5 py-1.5 rounded-lg text-xs text-slate-300 hover:text-cyan-300 hover:bg-white/5 transition"
+                className="block px-2.5 py-1.5 rounded-lg text-sm text-slate-300 hover:text-cyan-300 hover:bg-white/5 transition"
               >
                 {item.label}
               </a>

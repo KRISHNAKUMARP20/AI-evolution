@@ -54,7 +54,7 @@ const SectionCard: React.FC<{
     )}
     <h2 className="text-xl sm:text-3xl font-extrabold text-teal-300 mb-1.5 leading-snug">{title}</h2>
     {subtitle && <p className="text-xs sm:text-sm text-cyan-300 font-semibold mb-4">{subtitle}</p>}
-    <div className="space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base">{children}</div>
+    <div className="space-y-4 text-slate-300 leading-relaxed text-base sm:text-[17px]">{children}</div>
   </motion.section>
 );
 
@@ -79,12 +79,12 @@ const ModelGrid: React.FC<{ items: PerplexityModelItem[] }> = ({ items }) => {
             }`}
           >
             <div className="flex items-start justify-between gap-2 mb-1.5">
-              <span className="font-bold text-teal-300 text-sm sm:text-base leading-snug">{item.name}</span>
-              <span className="text-[11px] font-mono text-slate-400 shrink-0 pt-0.5">
+              <span className="font-bold text-teal-300 text-base sm:text-lg leading-snug">{item.name}</span>
+              <span className="text-xs font-mono text-slate-400 shrink-0 pt-0.5">
                 {isOpen ? 'Hide' : 'Details'}
               </span>
             </div>
-            <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">{item.overview}</div>
+            <div className="text-sm sm:text-base text-slate-300 leading-relaxed">{item.overview}</div>
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
@@ -94,7 +94,7 @@ const ModelGrid: React.FC<{ items: PerplexityModelItem[] }> = ({ items }) => {
                   transition={{ duration: 0.22 }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-2.5 pt-2.5 border-t border-white/10 space-y-2 text-xs leading-relaxed">
+                  <div className="mt-2.5 pt-2.5 border-t border-white/10 space-y-2 text-sm leading-relaxed">
                     {item.capabilities.length > 0 && (
                       <div>
                         <strong className="text-teal-300">Main Capabilities:</strong>
@@ -198,7 +198,7 @@ export const PerplexityEvolution: React.FC = () => {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="block px-2.5 py-1.5 rounded-lg text-xs text-slate-300 hover:text-teal-300 hover:bg-white/5 transition"
+                className="block px-2.5 py-1.5 rounded-lg text-sm text-slate-300 hover:text-teal-300 hover:bg-white/5 transition"
               >
                 {item.label}
               </a>
