@@ -11,6 +11,7 @@ import { CompleteGuide } from './pages/CompleteGuide';
 import { ClaudeEvolution } from './pages/ClaudeEvolution';
 import { GrokEvolution } from './pages/GrokEvolution';
 import { GeminiEvolution } from './pages/GeminiEvolution';
+import { PerplexityEvolution } from './pages/PerplexityEvolution';
 import { GPTTimeline } from './pages/GPTTimeline';
 import { ModelExplorer } from './pages/ModelExplorer';
 import { ModelDetailsPage } from './pages/ModelDetailsPage';
@@ -65,6 +66,14 @@ export function App() {
                 element={
                   <ProtectedRoute>
                     <GeminiEvolution />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/perplexity"
+                element={
+                  <ProtectedRoute>
+                    <PerplexityEvolution />
                   </ProtectedRoute>
                 }
               />

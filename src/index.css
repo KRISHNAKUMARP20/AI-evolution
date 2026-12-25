@@ -289,6 +289,58 @@ html:not(.dark) .gemini-theme .gradient-text {
   background-image: linear-gradient(to right, #1a73e8, #8430ce, #d93025) !important;
 }
 
+/* Perplexity AI Signature Theme (#191a1a / #202222 + Perplexity Teal #20808d / #2fb5c5) */
+html.dark .bg-cosmos-950:has(.perplexity-theme) {
+  background-color: #191a1a !important;
+}
+
+html.dark .perplexity-theme .glass-panel {
+  background-color: rgba(32, 34, 34, 0.96) !important;
+  border-color: rgba(47, 181, 197, 0.18) !important;
+}
+
+html.dark .perplexity-theme .bg-cosmos-800\/60,
+html.dark .perplexity-theme .bg-cosmos-950\/70 {
+  background-color: #262828 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .perplexity-theme .gradient-text {
+  background-image: linear-gradient(to right, #2fb5c5, #20808d, #5eead4) !important;
+}
+
+html.dark .perplexity-theme .text-teal-300,
+html.dark .perplexity-theme .text-cyan-300 {
+  color: #2fb5c5 !important;
+}
+
+html.dark .perplexity-theme .text-slate-300 {
+  color: #ececec !important;
+}
+
+html.dark .perplexity-theme .text-slate-400 {
+  color: #a3a6a6 !important;
+}
+
+html:not(.dark) .bg-cosmos-950:has(.perplexity-theme) {
+  background-color: #f3f3ee !important;
+}
+
+html:not(.dark) .perplexity-theme .glass-panel {
+  background-color: #ffffff !important;
+  border-color: #e5e5df !important;
+}
+
+html:not(.dark) .perplexity-theme .bg-cosmos-800\/60 {
+  background-color: #f8f8f5 !important;
+  border-color: #e5e5df !important;
+}
+
+html:not(.dark) .perplexity-theme .text-teal-300,
+html:not(.dark) .perplexity-theme .text-cyan-300 {
+  color: #1a6b75 !important;
+}
+
 .gradient-text {
   @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400;
 }

@@ -34,10 +34,11 @@ const top5AIs = [
   {
     name: 'Perplexity',
     maker: 'Perplexity AI',
-    desc: 'Real-time AI answer engine with live citations.',
+    desc: 'Real-time AI answer engine from PPLX Online to Sonar, Embeddings & Hydra 1 Flash.',
     icon: Search,
-    active: false,
-    gradient: 'from-teal-500 to-emerald-600',
+    active: true,
+    to: '/perplexity',
+    gradient: 'from-[#2fb5c5] to-[#20808d]',
   },
   {
     name: 'Grok',
