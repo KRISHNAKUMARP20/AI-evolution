@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, ArrowLeft, Sparkles, ExternalLink } from 'lucide-react';
+import { MobileChapterDrawer } from '../components/common/MobileChapterDrawer';
 
 interface PerplexityModelItem {
   name: string;
@@ -179,18 +180,13 @@ export const PerplexityEvolution: React.FC = () => {
         </div>
       </motion.div>
 
-      {/* Mobile Quick Chapter Bar */}
-      <div className="lg:hidden sticky top-16 z-30 -mx-4 px-4 py-2 mb-6 overflow-x-auto flex gap-2 backdrop-blur-md">
-        {filteredToc.map((item) => (
-          <a
-            key={item.id}
-            href={`#${item.id}`}
-            className="shrink-0 px-3 py-1.5 rounded-full glass-panel text-xs text-slate-300 hover:text-teal-300 whitespace-nowrap"
-          >
-            {item.label}
-          </a>
-        ))}
-      </div>
+      {/* Mobile 3-line Side Drawer */}
+      <MobileChapterDrawer
+        title="Perplexity Chapters"
+        chapters={filteredToc}
+        accentTextClass="text-teal-300"
+        accentBorderClass="border-teal-400/30"
+      />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8 items-start">
         <aside className="hidden lg:block lg:col-span-1 sticky top-24 glass-panel rounded-2xl p-4 max-h-[80vh] overflow-y-auto">
