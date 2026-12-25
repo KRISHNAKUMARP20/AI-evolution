@@ -25,10 +25,11 @@ const top5AIs = [
   {
     name: 'Gemini',
     maker: 'Google DeepMind',
-    desc: 'Native multimodal AI across text, code, audio, and video.',
+    desc: 'Native multimodal AI from Gemini 1.0 to Gemini 4, Live Duplex & Nano Banana.',
     icon: Cpu,
-    active: false,
-    gradient: 'from-blue-500 to-indigo-600',
+    active: true,
+    to: '/gemini',
+    gradient: 'from-[#4285f4] via-[#9b72cb] to-[#d96570]',
   },
   {
     name: 'Perplexity',

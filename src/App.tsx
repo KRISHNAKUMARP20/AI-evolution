@@ -10,6 +10,7 @@ import { Top5AI } from './pages/Top5AI';
 import { CompleteGuide } from './pages/CompleteGuide';
 import { ClaudeEvolution } from './pages/ClaudeEvolution';
 import { GrokEvolution } from './pages/GrokEvolution';
+import { GeminiEvolution } from './pages/GeminiEvolution';
 import { GPTTimeline } from './pages/GPTTimeline';
 import { ModelExplorer } from './pages/ModelExplorer';
 import { ModelDetailsPage } from './pages/ModelDetailsPage';
@@ -56,6 +57,14 @@ export function App() {
                 element={
                   <ProtectedRoute>
                     <GrokEvolution />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/gemini"
+                element={
+                  <ProtectedRoute>
+                    <GeminiEvolution />
                   </ProtectedRoute>
                 }
               />
