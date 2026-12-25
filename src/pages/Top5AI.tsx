@@ -16,11 +16,11 @@ const top5AIs = [
   {
     name: 'Claude',
     maker: 'Anthropic',
-    desc: 'Constitutional AI & long-context reasoning assistant (Claude 1 to Claude 4.6).',
+    desc: 'Constitutional AI & long-context reasoning assistant (Claude 1 to Claude 5.6).',
     icon: Brain,
     active: true,
     to: '/claude',
-    gradient: 'from-amber-500 to-orange-600',
+    gradient: 'from-[#D97757] to-[#B85637]',
   },
   {
     name: 'Gemini',
@@ -45,7 +45,7 @@ const top5AIs = [
     icon: Zap,
     active: true,
     to: '/grok',
-    gradient: 'from-slate-500 to-zinc-700',
+    gradient: 'from-zinc-800 to-black border border-white/20',
   },
 ];
 

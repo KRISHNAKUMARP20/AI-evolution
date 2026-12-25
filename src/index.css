@@ -108,6 +108,110 @@ html.dark .chatgpt-theme .text-cyan-400 {
   color: #19c37d !important;
 }
 
+/* Claude Signature Theme (Warm Charcoal #191918 + Terracotta #D97757) */
+html.dark .bg-cosmos-950:has(.claude-theme) {
+  background-color: #191918 !important;
+}
+
+html.dark .claude-theme .glass-panel {
+  background-color: rgba(38, 38, 36, 0.94) !important;
+  border-color: rgba(217, 119, 87, 0.22) !important;
+}
+
+html.dark .claude-theme .bg-cosmos-800\/60,
+html.dark .claude-theme .bg-cosmos-950\/70 {
+  background-color: #2f2e2b !important;
+}
+
+html.dark .claude-theme .text-amber-300 {
+  color: #d97757 !important;
+}
+
+html.dark .claude-theme .bg-amber-500\/10 {
+  background-color: rgba(217, 119, 87, 0.14) !important;
+}
+
+html.dark .claude-theme .border-amber-400\/15,
+html.dark .claude-theme .border-amber-400\/20,
+html.dark .claude-theme .border-amber-400\/30,
+html.dark .claude-theme .border-amber-400\/50 {
+  border-color: rgba(217, 119, 87, 0.35) !important;
+}
+
+html.dark .claude-theme .text-slate-300 {
+  color: #e6e2dc !important;
+}
+
+html.dark .claude-theme .text-slate-400 {
+  color: #a8a29e !important;
+}
+
+html:not(.dark) .bg-cosmos-950:has(.claude-theme) {
+  background-color: #f5f4ef !important;
+}
+
+html:not(.dark) .claude-theme .glass-panel {
+  background-color: rgba(250, 249, 245, 0.95) !important;
+  border-color: rgba(217, 119, 87, 0.25) !important;
+}
+
+html:not(.dark) .claude-theme .text-amber-300 {
+  color: #c25938 !important;
+}
+
+/* Grok (xAI) Signature Theme (OLED Black #000000 + Monochrome Zinc/White) */
+html.dark .bg-cosmos-950:has(.grok-theme) {
+  background-color: #000000 !important;
+}
+
+html.dark .grok-theme .glass-panel {
+  background-color: rgba(14, 14, 16, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html.dark .grok-theme .bg-cosmos-800\/60,
+html.dark .grok-theme .bg-cosmos-950\/70 {
+  background-color: #18181b !important;
+}
+
+html.dark .grok-theme .text-cyan-300,
+html.dark .grok-theme .text-cyan-400 {
+  color: #f4f4f5 !important;
+}
+
+html.dark .grok-theme .bg-cyan-500\/10 {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .grok-theme .border-cyan-400\/15,
+html.dark .grok-theme .border-cyan-400\/20,
+html.dark .grok-theme .border-cyan-400\/30,
+html.dark .grok-theme .border-cyan-400\/50 {
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+html.dark .grok-theme .text-slate-300 {
+  color: #d4d4d8 !important;
+}
+
+html.dark .grok-theme .text-slate-400 {
+  color: #a1a1aa !important;
+}
+
+html:not(.dark) .bg-cosmos-950:has(.grok-theme) {
+  background-color: #fafafa !important;
+}
+
+html:not(.dark) .grok-theme .glass-panel {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(9, 9, 11, 0.12) !important;
+}
+
+html:not(.dark) .grok-theme .text-cyan-300,
+html:not(.dark) .grok-theme .text-cyan-400 {
+  color: #18181b !important;
+}
+
 .gradient-text {
   @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400;
 }
