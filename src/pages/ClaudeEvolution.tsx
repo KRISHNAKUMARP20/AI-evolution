@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Brain, ArrowLeft, Search, Rocket, ExternalLink } from 'lucide-react';
 
 const toc = [
@@ -35,10 +35,11 @@ const SectionCard: React.FC<{ id: string; badge?: string; title: string; childre
 }) => (
   <motion.section
     id={id}
-    initial={{ opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.35 }}
-    className="glass-panel rounded-3xl p-5 sm:p-8 scroll-mt-24 border border-amber-400/15"
+    initial={{ opacity: 0, y: 24, scale: 0.985 }}
+    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+    viewport={{ once: true, amount: 0.08 }}
+    transition={{ duration: 0.45, ease: 'easeOut' }}
+    className="glass-panel rounded-3xl p-5 sm:p-8 scroll-mt-24 border border-amber-400/15 hover:border-amber-400/35 transition-colors"
   >
     {badge && (
       <span className="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-mono mb-3">
@@ -58,13 +59,15 @@ const SubGrid: React.FC<{ items: [string, string][] }> = ({ items }) => {
       {items.map(([name, desc], idx) => {
         const isOpen = openIdx === idx;
         return (
-          <button
+          <motion.button
             key={name}
             type="button"
+            whileHover={{ y: -3, scale: 1.01 }}
+            whileTap={{ scale: 0.985 }}
             onClick={() => setOpenIdx(isOpen ? null : idx)}
             className={`text-left p-4 rounded-2xl border transition ${
               isOpen
-                ? 'bg-amber-500/10 border-amber-400/50'
+                ? 'bg-amber-500/10 border-amber-400/50 shadow-lg'
                 : 'bg-cosmos-800/60 border-white/5 hover:border-amber-400/30'
             }`}
           >
@@ -75,12 +78,22 @@ const SubGrid: React.FC<{ items: [string, string][] }> = ({ items }) => {
               </span>
             </div>
             <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">{desc}</div>
-            {isOpen && (
-              <div className="mt-2.5 pt-2.5 border-t border-white/10 text-xs text-emerald-300 leading-relaxed">
-                <strong>Purpose &amp; Use Case:</strong> {desc}
-              </div>
-            )}
-          </button>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.22 }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-2.5 pt-2.5 border-t border-white/10 text-xs text-emerald-300 leading-relaxed">
+                    <strong>Purpose &amp; Use Case:</strong> {desc}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.button>
         );
       })}
     </div>
@@ -110,17 +123,27 @@ export const ClaudeEvolution: React.FC = () => {
   );
 
   return (
-    <div className="claude-theme max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="claude-theme relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <motion.div
+        animate={{ scale: [1, 1.18, 1], opacity: [0.14, 0.24, 0.14] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] rounded-full bg-[#d97757]/25 blur-3xl"
+      />
       <Link
         to="/top-ai"
-        className="inline-flex items-center gap-2 text-amber-300 hover:underline mb-6 text-sm"
+        className="relative z-10 inline-flex items-center gap-2 text-amber-300 hover:underline mb-6 text-sm"
       >
         <ArrowLeft className="w-4 h-4" /> Back to Top 5 AI
       </Link>
 
-      <div className="mb-8 sm:mb-10 text-center max-w-3xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="relative z-10 mb-8 sm:mb-10 text-center max-w-3xl mx-auto"
+      >
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
-          <Brain className="w-3.5 h-3.5" />
+          <Brain className="w-3.5 h-3.5 animate-pulse" />
           THE COMPLETE EVOLUTION (2023–2026)
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-white mb-3 leading-tight">
@@ -139,7 +162,7 @@ export const ClaudeEvolution: React.FC = () => {
             className="w-full pl-10 pr-4 py-2.5 rounded-xl glass-panel text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
           />
         </div>
-      </div>
+      </motion.div>
 
       {/* Mobile Quick Chapter Bar */}
       <div className="lg:hidden -mx-4 px-4 mb-6 overflow-x-auto pb-2 flex gap-2">
