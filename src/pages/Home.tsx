@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Sparkles,
@@ -14,14 +14,145 @@ import {
   Linkedin,
   Github,
   ArrowRight,
+  ArrowLeft,
   Cpu,
   Layers,
   Brain,
   GraduationCap,
+  Play,
+  CheckCircle2,
+  Terminal,
+  ShieldCheck,
 } from 'lucide-react';
 import { NeuralNetwork3D } from '../components/architecture/NeuralNetwork3D';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { useAuth } from '../context/AuthContext';
+
+interface TutorialLesson {
+  id: string;
+  title: string;
+  tag: string;
+  summary: string;
+  points: string[];
+  examplePrompt: string;
+  exampleOutput: string;
+  note: string;
+}
+
+const tutorialLessons: TutorialLesson[] = [
+  {
+    id: 'ai-basics',
+    title: '1. AI Basics & Types',
+    tag: 'MODULE 01 • FOUNDATIONS',
+    summary:
+      'Artificial Intelligence (AI) is the science of building computer systems capable of performing tasks that normally require human intelligence—such as learning, reasoning, language understanding, and perception.',
+    points: [
+      'ANI (Artificial Narrow AI): Specialized AI built for specific tasks like chat, translation, or chess (all current AI).',
+      'AGI (Artificial General Intelligence): Theoretical AI able to learn and perform any intellectual task a human can.',
+      'ASI (Artificial Superintelligence): Hypothetical future intelligence surpassing human capability across all domains.',
+    ],
+    examplePrompt: 'Explain Artificial Intelligence to a 10-year-old in 2 sentences.',
+    exampleOutput:
+      'AI is like teaching a computer to learn from examples, just like you learn by practicing. Once it practices enough, it can answer questions, write stories, and help solve puzzles!',
+    note: 'Every modern assistant—ChatGPT, Claude, Gemini, Perplexity, and Grok—is an example of Narrow AI powered by large-scale neural networks.',
+  },
+  {
+    id: 'machine-learning',
+    title: '2. Machine Learning (ML)',
+    tag: 'MODULE 02 • CORE PARADIGMS',
+    summary:
+      'Machine Learning is a subset of AI where algorithms learn patterns directly from data instead of following manually programmed if-else rules.',
+    points: [
+      'Supervised Learning: Learns from labeled input-output pairs (e.g., spam vs. non-spam emails).',
+      'Unsupervised Learning: Finds hidden clusters and structure in unlabeled data.',
+      'Reinforcement Learning (RL): Learns through trial, feedback, and reward signals (used in RLHF).',
+    ],
+    examplePrompt: 'Classify this email: "Congratulations! Claim your free prize now."',
+    exampleOutput:
+      'Prediction: SPAM (Confidence: 98.4%) — Detected promotional trigger words ("Congratulations", "Claim", "free prize").',
+    note: 'Modern chatbots combine Unsupervised Pre-training (predicting next words) with Reinforcement Learning from Human Feedback (RLHF).',
+  },
+  {
+    id: 'deep-learning',
+    title: '3. Deep Learning & Neural Nets',
+    tag: 'MODULE 03 • NEURAL ARCHITECTURES',
+    summary:
+      'Deep Learning uses multi-layered Artificial Neural Networks (ANNs) inspired by biological neurons to learn hierarchical representations from text, images, and audio.',
+    points: [
+      'Input Layer: Receives raw numbers, image pixels, or text token embeddings.',
+      'Hidden Layers: Transform features step-by-step from simple patterns to abstract concepts.',
+      'Parameters (Weights): Tunable numerical values (from millions to hundreds of billions) adjusted during training.',
+    ],
+    examplePrompt: 'How does a neural network recognize a handwritten digit "7"?',
+    exampleOutput:
+      'Layer 1 detects edges → Layer 2 combines top horizontal & diagonal strokes → Output Layer assigns 99.1% probability to digit "7".',
+    note: 'Scaling model parameters, training data, and compute together unlocked emergent reasoning capabilities in modern LLMs.',
+  },
+  {
+    id: 'transformers',
+    title: '4. Transformers & LLMs',
+    tag: 'MODULE 04 • ARCHITECTURE',
+    summary:
+      'Introduced in 2017 ("Attention Is All You Need"), the Transformer architecture uses Self-Attention to process entire sentences in parallel and capture long-range context.',
+    points: [
+      'Tokenization: Splits text into sub-word units called tokens (~4 characters in English).',
+      'Self-Attention: Weighs how strongly each word relates to every other word in the context window.',
+      'Context Window: The maximum number of tokens a model can read and remember in one conversation.',
+    ],
+    examplePrompt: 'In "The trophy didn’t fit in the suitcase because it was too big", what does "it" refer to?',
+    exampleOutput:
+      'Self-Attention links "it" → "trophy" (89% weight) because "too big" logically explains why the trophy did not fit.',
+    note: 'GPT stands for Generative Pre-trained Transformer—the architecture behind ChatGPT and most modern frontier models.',
+  },
+  {
+    id: 'prompt-engineering',
+    title: '5. Prompt Engineering',
+    tag: 'MODULE 05 • PRACTICAL SKILL',
+    summary:
+      'Prompt Engineering is the practice of writing clear, structured instructions so an AI model produces accurate, reliable, and well-formatted results.',
+    points: [
+      'Zero-Shot Prompting: Asking a task directly without giving any examples.',
+      'Few-Shot Prompting: Providing 2–5 input/output examples so the model follows your exact format.',
+      'Chain-of-Thought (CoT): Asking the model to reason step by step before giving the final answer.',
+    ],
+    examplePrompt: 'Role: Python Tutor. Task: Explain list comprehension with 1 short example.',
+    exampleOutput:
+      'squares = [x**2 for x in range(5)]  # Output: [0, 1, 4, 9, 16]\nIt creates a new list in one clean line instead of a multi-line for-loop.',
+    note: 'Specifying Role + Context + Format + Constraints consistently produces higher-quality AI responses.',
+  },
+  {
+    id: 'multimodal-agents',
+    title: '6. Multimodal & Agentic AI',
+    tag: 'MODULE 06 • MODERN ERA',
+    summary:
+      'Modern AI systems go beyond text-only chat: Multimodal models understand images, audio, and video natively, while AI Agents plan multi-step tasks using tools.',
+    points: [
+      'Multimodal AI: Processes text, screenshots, PDFs, live voice, and video in one unified model.',
+      'Tool Use & Function Calling: Connects models to web search, code execution, databases, and APIs.',
+      'Agentic Workflows: AI breaks a goal into steps, executes tools, verifies results, and iterates.',
+    ],
+    examplePrompt: 'Goal: Research today’s top 3 AI releases and summarize them in a table.',
+    exampleOutput:
+      'Step 1: Search live web → Step 2: Cross-check official release notes → Step 3: Format verified summary table with citations.',
+    note: 'From 2024 to 2026, ChatGPT, Claude, Gemini, Perplexity, and Grok all evolved from chatbots into tool-using agents.',
+  },
+  {
+    id: 'safety-ethics',
+    title: '7. AI Safety & Limitations',
+    tag: 'MODULE 07 • RESPONSIBLE AI',
+    summary:
+      'Understanding what AI cannot reliably do is just as important as knowing its strengths. Responsible learners always verify critical outputs.',
+    points: [
+      'Hallucinations: Models predict likely tokens and can occasionally generate confident but false facts.',
+      'Training Cutoff & Bias: Without live search, knowledge stops at the training date and can reflect data biases.',
+      'Safety Alignment: Techniques like RLHF and Constitutional AI guide models to be helpful, honest, and harmless.',
+    ],
+    examplePrompt: 'Should I trust AI medical or legal advice without checking?',
+    exampleOutput:
+      'No—use AI to learn concepts and draft questions, then always verify critical medical, legal, or financial decisions with qualified sources.',
+    note: 'Sign in above to unlock the full interactive encyclopedias for ChatGPT, Claude, Gemini, Perplexity, and Grok.',
+  },
+];
 
 const basicUses = [
   {
@@ -86,6 +217,8 @@ const studyPillars = [
 export const Home: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [activeLessonIdx, setActiveLessonIdx] = useState(0);
+  const [showExampleOutput, setShowExampleOutput] = useState(true);
 
   useEffect(() => {
     if (user) {
@@ -93,8 +226,15 @@ export const Home: React.FC = () => {
     }
   }, [user, navigate]);
 
+  const currentLesson = tutorialLessons[activeLessonIdx];
+
+  const handleSelectLesson = (idx: number) => {
+    setActiveLessonIdx(idx);
+    setShowExampleOutput(false);
+  };
+
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-x-clip">
       {/* Full-Page Fixed Looping Background Video */}
       <video
         autoPlay
@@ -114,13 +254,18 @@ export const Home: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl glass-panel mb-6">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1 }}
+              className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl glass-panel mb-6"
+            >
               <BrandLogo className="w-9 h-9" />
               <div>
                 <div className="text-sm font-black tracking-wide gradient-text">AI EVOLUTION</div>
-                <div className="text-[11px] text-slate-400">Interactive AI Study &amp; Learning Hub</div>
+                <div className="text-xs text-slate-400">Interactive AI Study &amp; Learning Hub</div>
               </div>
-            </div>
+            </motion.div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] mb-5">
               Master the{' '}
@@ -132,8 +277,8 @@ export const Home: React.FC = () => {
             </p>
 
             <p className="text-slate-300 text-base leading-relaxed mb-8 max-w-xl">
-              A modern, structured study platform covering Artificial Intelligence, neural architectures,
-              human-feedback training, and the complete evolution of modern AI systems.
+              A structured, beginner-friendly AI learning platform—covering core AI tutorials, neural architectures,
+              interactive prompt examples, and the complete evolution of modern AI systems.
             </p>
 
             <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
@@ -157,12 +302,12 @@ export const Home: React.FC = () => {
                 </Link>
               )}
 
-              <Link
-                to="/timeline"
+              <a
+                href="#ai-tutorial"
                 className="w-full sm:w-auto text-center px-6 py-3.5 rounded-xl glass-panel text-slate-200 font-semibold hover:border-cyan-400/40 transition"
               >
-                View Timeline
-              </Link>
+                Start AI Tutorial
+              </a>
             </div>
           </motion.div>
 
@@ -180,6 +325,164 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* W3Schools / GeeksforGeeks Style Interactive AI Tutorial */}
+      <section id="ai-tutorial" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-24">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5 }}
+          className="glass-panel rounded-3xl p-5 sm:p-8 border border-cyan-400/20"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+            <div>
+              <div className="inline-flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">
+                <BookOpen className="w-4 h-4" />
+                <span>Interactive AI Learning Course</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+                Learn <span className="gradient-text">Artificial Intelligence</span> Step-by-Step
+              </h2>
+            </div>
+            <div className="text-xs font-mono text-slate-400">
+              Lesson {activeLessonIdx + 1} of {tutorialLessons.length}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Syllabus Sidebar / Mobile Horizontal Tabs */}
+            <aside className="lg:col-span-4 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
+              {tutorialLessons.map((lesson, idx) => {
+                const active = idx === activeLessonIdx;
+                return (
+                  <motion.button
+                    key={lesson.id}
+                    type="button"
+                    whileHover={{ x: 3 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => handleSelectLesson(idx)}
+                    className={`shrink-0 lg:w-full text-left px-4 py-3 rounded-xl border text-sm font-semibold transition flex items-center justify-between gap-2 ${
+                      active
+                        ? 'bg-cyan-500/15 border-cyan-400/50 text-cyan-300 shadow-lg'
+                        : 'bg-cosmos-800/60 border-white/5 text-slate-300 hover:border-cyan-400/30 hover:text-white'
+                    }`}
+                  >
+                    <span className="whitespace-nowrap lg:whitespace-normal">{lesson.title}</span>
+                    {active && <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 hidden sm:block" />}
+                  </motion.button>
+                );
+              })}
+            </aside>
+
+            {/* Active Lesson Content */}
+            <div className="lg:col-span-8 min-w-0">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentLesson.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.25 }}
+                  className="space-y-5"
+                >
+                  <div>
+                    <span className="inline-block px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-300 text-xs font-mono mb-2">
+                      {currentLesson.tag}
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2">
+                      {currentLesson.title}
+                    </h3>
+                    <p className="text-slate-300 text-base leading-relaxed">{currentLesson.summary}</p>
+                  </div>
+
+                  {/* Key Concepts List */}
+                  <div className="p-4 sm:p-5 rounded-2xl bg-cosmos-800/60 border border-white/5 space-y-2.5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                      Key Concepts
+                    </div>
+                    <ul className="space-y-2 text-sm sm:text-base text-slate-300">
+                      {currentLesson.points.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* W3Schools-style Try It Yourself Example Box */}
+                  <div className="rounded-2xl border border-cyan-400/25 bg-cosmos-950/75 overflow-hidden">
+                    <div className="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-white/5">
+                      <div className="flex items-center gap-2 text-xs font-mono text-cyan-300">
+                        <Terminal className="w-4 h-4" />
+                        <span>Example — Try It Yourself</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowExampleOutput((prev) => !prev)}
+                        className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 text-white text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition"
+                      >
+                        <Play className="w-3.5 h-3.5" />
+                        {showExampleOutput ? 'Hide Output' : 'Run Example'}
+                      </button>
+                    </div>
+                    <div className="p-4 space-y-3 font-mono text-xs sm:text-sm">
+                      <div>
+                        <span className="text-purple-300 font-bold">Prompt: </span>
+                        <span className="text-slate-200">{currentLesson.examplePrompt}</span>
+                      </div>
+                      <AnimatePresence initial={false}>
+                        {showExampleOutput && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.22 }}
+                            className="overflow-hidden pt-3 border-t border-white/10"
+                          >
+                            <span className="text-emerald-300 font-bold">AI Output: </span>
+                            <span className="text-slate-300 whitespace-pre-line">{currentLesson.exampleOutput}</span>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+
+                  {/* GeeksforGeeks-style Study Note */}
+                  <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 flex items-start gap-3">
+                    <ShieldCheck className="w-5 h-5 text-emerald-300 shrink-0 mt-0.5" />
+                    <div className="text-sm text-slate-200 leading-relaxed">
+                      <strong className="text-emerald-300">Study Note: </strong>
+                      {currentLesson.note}
+                    </div>
+                  </div>
+
+                  {/* Previous / Next Navigation */}
+                  <div className="flex items-center justify-between pt-2">
+                    <button
+                      type="button"
+                      disabled={activeLessonIdx === 0}
+                      onClick={() => handleSelectLesson(activeLessonIdx - 1)}
+                      className="px-4 py-2 rounded-xl glass-panel text-sm font-semibold text-slate-200 flex items-center gap-1.5 disabled:opacity-40 hover:border-cyan-400/40 transition"
+                    >
+                      <ArrowLeft className="w-4 h-4" /> Previous
+                    </button>
+                    <button
+                      type="button"
+                      disabled={activeLessonIdx === tutorialLessons.length - 1}
+                      onClick={() => handleSelectLesson(activeLessonIdx + 1)}
+                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-sm font-semibold flex items-center gap-1.5 disabled:opacity-40 hover:opacity-90 transition"
+                    >
+                      Next Lesson <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
       {/* Core AI Study Pillars */}
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
@@ -192,24 +495,81 @@ export const Home: React.FC = () => {
             return (
               <motion.div
                 key={pillar.title}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ delay: idx * 0.08 }}
+                whileHover={{ y: -4, scale: 1.01 }}
                 className="glass-panel rounded-2xl p-6 hover:border-purple-400/40 transition"
               >
                 <Icon className="w-8 h-8 text-purple-400 mb-3" />
                 <h3 className="font-bold text-lg text-white mb-2">{pillar.title}</h3>
-                <p className="text-sm text-slate-300 leading-relaxed">{pillar.desc}</p>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{pillar.desc}</p>
               </motion.div>
             );
           })}
         </div>
       </section>
 
-      {/* How ChatGPT Works (6-Step Pipeline) */}
+      {/* Quick Study Reference Table */}
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="glass-panel rounded-3xl p-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45 }}
+          className="glass-panel rounded-3xl p-6 sm:p-8"
+        >
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+            AI Concepts <span className="gradient-text">Quick Reference</span>
+          </h2>
+          <p className="text-slate-400 text-sm mb-6">
+            Compare the core layers of modern Artificial Intelligence at a glance.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm sm:text-base">
+              <thead>
+                <tr className="border-b border-white/10 text-cyan-300">
+                  <th className="py-3 pr-4">Field</th>
+                  <th className="py-3 pr-4">How It Works</th>
+                  <th className="py-3">Real-World Examples</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/5 text-slate-300">
+                <tr className="hover:bg-white/5 transition">
+                  <td className="py-3 pr-4 font-bold text-white">Artificial Intelligence (AI)</td>
+                  <td className="py-3 pr-4">Broad field of building smart systems that reason, learn, and act.</td>
+                  <td className="py-3">Voice assistants, game agents, recommendation engines</td>
+                </tr>
+                <tr className="hover:bg-white/5 transition">
+                  <td className="py-3 pr-4 font-bold text-white">Machine Learning (ML)</td>
+                  <td className="py-3 pr-4">Algorithms learn patterns from historical data without explicit rules.</td>
+                  <td className="py-3">Spam filters, fraud detection, price forecasting</td>
+                </tr>
+                <tr className="hover:bg-white/5 transition">
+                  <td className="py-3 pr-4 font-bold text-white">Deep Learning (DL)</td>
+                  <td className="py-3 pr-4">Multi-layer neural networks extract complex features automatically.</td>
+                  <td className="py-3">Image recognition, speech-to-text, medical imaging</td>
+                </tr>
+                <tr className="hover:bg-white/5 transition">
+                  <td className="py-3 pr-4 font-bold text-white">Generative AI (LLMs)</td>
+                  <td className="py-3 pr-4">Transformers trained on massive text/media to generate new content.</td>
+                  <td className="py-3">ChatGPT, Claude, Gemini, Perplexity, Grok</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* How AI Works (6-Step Pipeline) */}
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          className="glass-panel rounded-3xl p-6 sm:p-8"
+        >
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="text-3xl font-extrabold text-white mb-2">
               How <span className="gradient-text">AI</span> Works
@@ -219,18 +579,23 @@ export const Home: React.FC = () => {
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {pipelineSteps.map((s) => (
-              <div
+            {pipelineSteps.map((s, idx) => (
+              <motion.div
                 key={s.step}
-                className="p-4 rounded-2xl bg-cosmos-800/60 border border-white/5 hover:border-cyan-400/30 transition"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ delay: idx * 0.06 }}
+                whileHover={{ y: -4, scale: 1.015 }}
+                className="p-5 rounded-2xl bg-cosmos-800/60 border border-white/5 hover:border-cyan-400/35 transition"
               >
                 <div className="text-xs font-mono text-cyan-400 mb-1">STEP {s.step}</div>
-                <div className="font-bold text-white mb-1">{s.title}</div>
-                <p className="text-xs text-slate-300">{s.desc}</p>
-              </div>
+                <div className="font-bold text-white text-base mb-1">{s.title}</div>
+                <p className="text-sm text-slate-300 leading-relaxed">{s.desc}</p>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Basic Uses of AI */}
@@ -252,13 +617,14 @@ export const Home: React.FC = () => {
                 key={item.title}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ delay: idx * 0.06 }}
+                whileHover={{ y: -4, scale: 1.015 }}
                 className="glass-panel rounded-2xl p-6 hover:border-cyan-400/40 transition"
               >
                 <Icon className="w-7 h-7 text-cyan-400 mb-3" />
                 <h3 className="font-bold text-lg text-white mb-1.5">{item.title}</h3>
-                <p className="text-sm text-slate-300">{item.desc}</p>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{item.desc}</p>
               </motion.div>
             );
           })}
