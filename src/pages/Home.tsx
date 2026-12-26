@@ -214,11 +214,98 @@ const studyPillars = [
   },
 ];
 
+const roadmapStages = [
+  {
+    stage: 'STAGE 01',
+    title: 'Foundations & Math',
+    items: ['What is AI, ML & DL', 'Python & Data Structures', 'Linear Algebra & Probability'],
+  },
+  {
+    stage: 'STAGE 02',
+    title: 'Machine & Deep Learning',
+    items: ['Supervised & Unsupervised ML', 'Neural Networks & Backprop', 'Training, Loss & Evaluation'],
+  },
+  {
+    stage: 'STAGE 03',
+    title: 'Transformers & LLMs',
+    items: ['Tokenization & Embeddings', 'Self-Attention Mechanism', 'Zero/Few-Shot & CoT Prompting'],
+  },
+  {
+    stage: 'STAGE 04',
+    title: 'Agents & Real-World Apps',
+    items: ['RAG & Vector Search', 'Tool Calling & Computer Use', 'Multimodal Voice, Image & Video'],
+  },
+];
+
+const glossaryFlashcards = [
+  {
+    term: 'Token',
+    short: 'Basic unit of text an AI reads/writes',
+    detail: 'About 4 characters or ¾ of an English word. Limits and API costs are measured in tokens.',
+  },
+  {
+    term: 'Context Window',
+    short: 'Model’s active working memory',
+    detail: 'Maximum tokens (e.g., 128K to 2M) an AI can read and remember in one conversation.',
+  },
+  {
+    term: 'RLHF',
+    short: 'Reinforcement Learning from Human Feedback',
+    detail: 'Training method where human preference ratings teach AI to be helpful, safe, and accurate.',
+  },
+  {
+    term: 'Hallucination',
+    short: 'Confident but incorrect AI output',
+    detail: 'Occurs when a model predicts plausible-sounding text that is factually wrong—always verify!',
+  },
+  {
+    term: 'Embedding',
+    short: 'Numeric vector representing meaning',
+    detail: 'Maps words or sentences into numbers so semantic search can match ideas, not just keywords.',
+  },
+  {
+    term: 'RAG',
+    short: 'Retrieval-Augmented Generation',
+    detail: 'Fetches live web or document facts before answering, reducing errors and outdated info.',
+  },
+];
+
+const quickQuizQuestions = [
+  {
+    q: 'What does "GPT" stand for in ChatGPT?',
+    options: [
+      'General Processing Terminal',
+      'Generative Pre-trained Transformer',
+      'Global Pattern Tracker',
+    ],
+    answer: 1,
+    explain: 'GPT stands for Generative Pre-trained Transformer, introduced by OpenAI in 2018.',
+  },
+  {
+    q: 'Which mechanism lets Transformers weigh relationships between all words in a sentence at once?',
+    options: ['Self-Attention', 'Bubble Sort', 'Manual If-Else Rules'],
+    answer: 0,
+    explain: 'Self-Attention connects every token to every other token in parallel.',
+  },
+  {
+    q: 'What is the purpose of RLHF in training modern AI assistants?',
+    options: [
+      'To delete all training data',
+      'To align responses with human preferences and helpfulness',
+      'To compress video files',
+    ],
+    answer: 1,
+    explain: 'RLHF uses human preference comparisons to make AI responses more helpful and reliable.',
+  },
+];
+
 export const Home: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [activeLessonIdx, setActiveLessonIdx] = useState(0);
   const [showExampleOutput, setShowExampleOutput] = useState(true);
+  const [openCardIdx, setOpenCardIdx] = useState<number | null>(0);
+  const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
 
   useEffect(() => {
     if (user) {
@@ -629,6 +716,171 @@ export const Home: React.FC = () => {
             );
           })}
         </div>
+      </section>
+
+      {/* AI Learning Roadmap (GeeksforGeeks / Roadmap Style) */}
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          className="glass-panel rounded-3xl p-6 sm:p-8"
+        >
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+              AI Learning <span className="gradient-text">Roadmap</span>
+            </h2>
+            <p className="text-slate-400 text-sm">
+              Follow this 4-stage study path from beginner fundamentals to building AI agents.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {roadmapStages.map((stage, idx) => (
+              <motion.div
+                key={stage.stage}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ delay: idx * 0.08 }}
+                whileHover={{ y: -4, scale: 1.01 }}
+                className="p-5 rounded-2xl bg-cosmos-800/60 border border-white/5 hover:border-purple-400/35 transition"
+              >
+                <div className="text-xs font-mono text-purple-300 mb-1">{stage.stage}</div>
+                <h3 className="font-bold text-white text-base mb-3">{stage.title}</h3>
+                <ul className="space-y-1.5 text-sm text-slate-300">
+                  {stage.items.map((pt) => (
+                    <li key={pt} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Interactive AI Glossary Flashcards */}
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+            Key AI <span className="gradient-text">Flashcards</span>
+          </h2>
+          <p className="text-slate-400 text-sm">
+            Tap any term to expand its definition and practical meaning.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {glossaryFlashcards.map((card, idx) => {
+            const isOpen = openCardIdx === idx;
+            return (
+              <motion.button
+                key={card.term}
+                type="button"
+                whileHover={{ y: -3, scale: 1.01 }}
+                whileTap={{ scale: 0.985 }}
+                onClick={() => setOpenCardIdx(isOpen ? null : idx)}
+                className={`text-left p-5 rounded-2xl glass-panel border transition ${
+                  isOpen ? 'border-cyan-400/50 bg-cyan-500/10' : 'border-white/10 hover:border-cyan-400/30'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-extrabold text-cyan-300 text-lg">{card.term}</span>
+                  <span className="text-xs font-mono text-slate-400">{isOpen ? 'Hide' : 'Flip'}</span>
+                </div>
+                <div className="text-sm text-slate-200 font-medium">{card.short}</div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.22 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-2.5 pt-2.5 border-t border-white/10 text-sm text-emerald-300 leading-relaxed">
+                        {card.detail}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* W3Schools-style Quick Practice Quiz */}
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          className="glass-panel rounded-3xl p-6 sm:p-8 border border-emerald-400/20"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+                Test Yourself: <span className="gradient-text">Quick AI Quiz</span>
+              </h2>
+              <p className="text-slate-400 text-sm mt-1">
+                Check your understanding right on the Home page.
+              </p>
+            </div>
+            <div className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono">
+              Score:{' '}
+              {quickQuizQuestions.filter((q, idx) => quizAnswers[idx] === q.answer).length} /{' '}
+              {quickQuizQuestions.length}
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-5">
+            {quickQuizQuestions.map((item, qIdx) => {
+              const selected = quizAnswers[qIdx];
+              const isAnswered = selected !== undefined;
+              const isCorrect = selected === item.answer;
+              return (
+                <div key={item.q} className="p-5 rounded-2xl bg-cosmos-800/60 border border-white/5 flex flex-col justify-between">
+                  <div>
+                    <div className="text-xs font-mono text-cyan-300 mb-1.5">QUESTION 0{qIdx + 1}</div>
+                    <h3 className="font-bold text-white text-base mb-3 leading-snug">{item.q}</h3>
+                    <div className="space-y-2">
+                      {item.options.map((opt, oIdx) => {
+                        const chosen = selected === oIdx;
+                        const rightOption = oIdx === item.answer;
+                        let style = 'bg-cosmos-950/60 border-white/10 text-slate-300 hover:border-cyan-400/40';
+                        if (isAnswered && chosen && isCorrect) {
+                          style = 'bg-emerald-500/20 border-emerald-400 text-emerald-200';
+                        } else if (isAnswered && chosen && !isCorrect) {
+                          style = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                        } else if (isAnswered && rightOption) {
+                          style = 'bg-emerald-500/10 border-emerald-400/50 text-emerald-300';
+                        }
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => setQuizAnswers((prev) => ({ ...prev, [qIdx]: oIdx }))}
+                            className={`w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition ${style}`}
+                          >
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  {isAnswered && (
+                    <div className={`mt-3 pt-2.5 border-t border-white/10 text-xs leading-relaxed ${isCorrect ? 'text-emerald-300' : 'text-amber-300'}`}>
+                      <strong>{isCorrect ? 'Correct! ' : 'Note: '}</strong>
+                      {item.explain}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
       </section>
 
       {/* Downside Icon-Only Social & Portfolio Links */}
